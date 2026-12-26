@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Combo Game Học Tập — Interactive Classroom Games</title>
+  <title>Combo Game Học Tập — 100% Offline Classroom Games</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
 :root {
   --clp-primary: #ff7a00;
@@ -753,6 +750,266 @@ h1, h2, h3, h4 {
   }
 }
 
+/* Offline Game Player & Engines */
+.edg-modal__dialog--player {
+  max-width: 920px;
+}
+
+.edg-player-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 44px;
+  margin-bottom: 16px;
+}
+
+.edg-play-stage {
+  background: var(--clp-bg-soft);
+  border: 1px solid var(--clp-line);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edg-play-stage--center {
+  align-items: center;
+  text-align: center;
+}
+
+.edg-play-split {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 16px;
+}
+
+.edg-play-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edg-play-sidebar textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--clp-line);
+  padding: 10px;
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.edg-play-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.edg-play-result {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--clp-navy);
+}
+
+.edg-timer-display {
+  font-size: 64px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--clp-navy);
+}
+
+.edg-timer-bar {
+  width: 100%;
+  height: 14px;
+  background: var(--clp-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.edg-timer-bar__fill {
+  height: 100%;
+  background: var(--clp-primary);
+  transition: width 0.25s linear;
+}
+
+.edg-wheel-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.edg-wheel-pointer {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 26px;
+  color: #e11d48;
+  z-index: 2;
+}
+
+.edg-race-track {
+  display: grid;
+  gap: 12px;
+}
+
+.edg-race-lane {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.edg-race-label {
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.edg-race-bar {
+  position: relative;
+  height: 40px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.edg-race-runner {
+  position: absolute;
+  top: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.edg-quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--clp-muted);
+}
+
+.edg-quiz-q {
+  font-size: 20px;
+  margin: 4px 0;
+}
+
+.edg-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.edg-quiz-opt {
+  text-align: left;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--clp-line);
+  background: #fff;
+  font-size: 14.5px;
+  cursor: pointer;
+}
+
+.edg-quiz-opt.is-correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+}
+
+.edg-quiz-opt.is-wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+}
+
+.edg-tug-bar {
+  display: flex;
+  height: 26px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #2563eb;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.edg-tug-a {
+  background: #ef4444;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  transition: width 0.25s ease;
+}
+
+.edg-tug-b {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+}
+
+.edg-memory-grid,
+.edg-box-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(90px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.edg-mem-card,
+.edg-gift-box {
+  height: 84px;
+  border-radius: 12px;
+  border: 2px solid var(--clp-line);
+  background: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edg-gift-box {
+  font-size: 15px;
+  background: #fff7ed;
+  border-color: #fdba74;
+}
+
+.edg-gift-box.is-open,
+.edg-mem-card.is-open {
+  background: #ecfdf5;
+  border-color: #16a34a;
+}
+
+.edg-word-answer,
+.edg-word-pool {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.edg-word-chip {
+  background: var(--clp-navy);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.edg-action-emoji {
+  font-size: 64px;
+}
+
+@media (max-width: 720px) {
+  .edg-play-split,
+  .edg-quiz-options {
+    grid-template-columns: 1fr;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -760,8 +1017,8 @@ h1, h2, h3, h4 {
     <!-- Topbar -->
     <div class="edg-topbar">
       <div class="edg-clp-wrap edg-topbar__inner">
-        <span>🎮 Kho 26 trò chơi lớp học tương tác — Web HTML5 &amp; Offline</span>
-        <span class="edg-topbar__badge">Standalone</span>
+        <span>🎮 Kho 26 trò chơi lớp học tương tác — Chạy 100% Offline</span>
+        <span class="edg-topbar__badge">Offline Edition</span>
       </div>
     </div>
 
@@ -770,7 +1027,7 @@ h1, h2, h3, h4 {
       <div class="edg-clp-wrap edg-header__inner">
         <a href="#" class="edg-brand">
           <span class="edg-brand__mark">🎮</span>
-          <span class="edg-brand__text">EduGame <strong>Studio</strong></span>
+          <span class="edg-brand__text">EduGame <strong>Offline</strong></span>
         </a>
         <nav class="edg-nav" aria-label="Điều hướng chính">
           <a href="#kho-game">Kho 26 Game</a>
@@ -783,36 +1040,36 @@ h1, h2, h3, h4 {
     <section class="edg-clp-hero" id="edg-clp-hero">
       <div class="edg-clp-wrap">
         <div class="edg-clp-breadcrumb">
-          <a href="#">Trang chủ</a> / <a href="#kho-game">Trò chơi</a> / <span>Combo Game Học Tập</span>
+          <a href="#">Trang chủ</a> / <a href="#kho-game">Trò chơi</a> / <span>Combo Game Học Tập (Offline)</span>
         </div>
         <div class="edg-clp-hero__grid">
           <div class="edg-clp-hero__content">
-            <span class="edg-clp-eyebrow">🎮 Kho 26 trò chơi tương tác lớp học</span>
+            <span class="edg-clp-eyebrow">⚡ Phiên bản Offline hoàn toàn — Không cần Internet</span>
             <h1>Combo Game Học Tập</h1>
             <p class="edg-clp-hero__lead">
-              Tổng hợp <strong>26 trò chơi</strong> tương tác lớp học (23 game Web HTML5 chơi trực tiếp trên trình duyệt và 3 bộ Offline PowerPoint).
+              Toàn bộ <strong>26 trò chơi</strong> tương tác lớp học được tích hợp sẵn ngay trong file này: bấm <strong>Chơi Offline</strong> là chạy ngay bằng HTML5 Canvas, SVG và Web Audio API.
             </p>
             <div class="edg-clp-hero__actions">
               <a href="#kho-game" class="edg-clp-btn edg-clp-btn--primary edg-clp-btn--lg">
-                🔍 Khám phá 26 Game
+                ▶ Chơi ngay 26 Game
               </a>
               <a href="#kien-truc" class="edg-clp-btn edg-clp-btn--ghost edg-clp-btn--lg">
                 🧩 Xem Kiến Trúc
               </a>
             </div>
             <ul class="edg-clp-hero__stats">
-              <li><strong>26</strong> Trò chơi</li>
-              <li><strong>23</strong> Web HTML5</li>
-              <li><strong>3</strong> Bộ Offline</li>
+              <li><strong>26</strong> Game chơi ngay</li>
+              <li><strong>0</strong> Kết nối mạng</li>
+              <li><strong>1 File</strong> Click đúp là mở</li>
             </ul>
           </div>
           <div class="edg-clp-hero__panel">
-            <h3>Đặc điểm kỹ thuật</h3>
+            <h3>Tính năng Offline tích hợp</h3>
             <ul class="edg-clp-checklist">
-              <li>✓ Chơi trực tuyến trên mọi thiết bị (PC, Laptop, Bảng tương tác)</li>
-              <li>✓ Hỗ trợ tùy chỉnh câu hỏi, danh sách học sinh &amp; lưu cục bộ</li>
-              <li>✓ Tích hợp công thức Toán/Khoa học (MathJax) &amp; Canvas 60fps</li>
-              <li>✓ Xem trực tiếp thông số kỹ thuật của từng game</li>
+              <li>✓ Chạy 100% không cần mạng, không cần server</li>
+              <li>✓ Âm thanh hiệu ứng tổng hợp qua Web Audio API</li>
+              <li>✓ Lưu danh sách học sinh/ô quay bằng localStorage</li>
+              <li>✓ Ảnh minh họa SVG nội tuyến (không lỗi ảnh)</li>
             </ul>
           </div>
         </div>
@@ -825,7 +1082,7 @@ h1, h2, h3, h4 {
         <div class="edg-clp-section-head">
           <div>
             <h2>🎮 26 Trò Chơi Trong Combo Game Học Tập</h2>
-            <p class="edg-clp-section-sub">Tìm kiếm, lọc theo thẻ hoạt động hoặc loại nền tảng, xem thông số kỹ thuật và mở bản chơi thử.</p>
+            <p class="edg-clp-section-sub">Tìm kiếm, lọc theo thẻ hoạt động và bấm <strong>Chơi Offline</strong> để mở sân khấu trò chơi ngay lập tức.</p>
           </div>
           <span class="edg-clp-count-badge" id="edg-combo-search-count">26 game</span>
         </div>
@@ -848,9 +1105,9 @@ h1, h2, h3, h4 {
               <option value="tra-bai">Trả Bài (2)</option>
             </select>
             <select id="edg-combo-type-select" aria-label="Lọc theo nền tảng">
-              <option value="">💻 Tất cả nền tảng</option>
-              <option value="web_html5">Web HTML5 (23)</option>
-              <option value="offline_pack">Offline Pack (3)</option>
+              <option value="">💻 Tất cả loại</option>
+              <option value="web_html5">HTML5 Interactive (23)</option>
+              <option value="offline_pack">Activity Pack (3)</option>
             </select>
           </div>
         </div>
@@ -870,19 +1127,19 @@ h1, h2, h3, h4 {
     <!-- Architecture Summary Section -->
     <section class="edg-arch-section" id="kien-truc">
       <div class="edg-clp-wrap">
-        <h2>🧩 Kiến Trúc Kỹ Thuật Đã Dịch Ngược</h2>
+        <h2>🧩 Kiến Trúc Offline Độc Lập</h2>
         <div class="edg-arch-grid">
           <div class="edg-arch-card">
-            <h3>1. Nền tảng &amp; Lưu trữ</h3>
-            <p>23/26 trò chơi là ứng dụng Web HTML5 độc lập, sử dụng <code>edg-storage.js</code> với namespace <code>localStorage</code> riêng biệt cho từng game (vd: <code>edg_dtln_demo</code>, <code>edg_tphd_demo</code>).</p>
+            <h3>1. 6 Engine Trò Chơi Tích Hợp</h3>
+            <p>Timer đếm ngược, Vòng quay Canvas, Đường đua hoạt hình, Trắc nghiệm/Kéo co, Lật thẻ/Ghép chữ/Hộp quà và Phản xạ lớp học.</p>
           </div>
           <div class="edg-arch-card">
-            <h3>2. Engine Đồ họa &amp; UI</h3>
-            <p>Các game hành động/vòng quay dùng HTML5 <code>&lt;canvas&gt;</code> &amp; <code>CreateJS</code> (Đua vịt, Vòng quay, Tuần lộc, LuLu). Các game trắc nghiệm dùng DOM + Bootstrap 5 + <code>MathJax</code>.</p>
+            <h3>2. Tài Nguyên Nội Tuyến 100%</h3>
+            <p>Toàn bộ thumbnail SVG, âm thanh Web Audio API, CSS và JavaScript được nhúng trực tiếp vào 1 file HTML duy nhất.</p>
           </div>
           <div class="edg-arch-card">
-            <h3>3. Giao diện Độc lập</h3>
-            <p>Toàn bộ 26 trò chơi được tổng hợp thành 1 trang tĩnh duy nhất, hỗ trợ tìm kiếm tiếng Việt không dấu, lọc theo thẻ và xem chi tiết kỹ thuật.</p>
+            <h3>3. Lưu Dữ Liệu Cục Bộ</h3>
+            <p>Danh sách tên học sinh / ô quay tùy chỉnh được lưu trực tiếp trong <code>localStorage</code> theo từng mã SKU game.</p>
           </div>
         </div>
       </div>
@@ -894,6 +1151,18 @@ h1, h2, h3, h4 {
       <div class="edg-modal__dialog edg-modal__dialog--detail">
         <button type="button" class="edg-modal__close" data-close-game-detail aria-label="Đóng">×</button>
         <div id="edg-game-detail-body"></div>
+      </div>
+    </div>
+
+    <!-- Offline Game Player Modal -->
+    <div class="edg-modal" id="edg-game-player-modal" aria-hidden="true" role="dialog" aria-labelledby="edg-player-title">
+      <div class="edg-modal__backdrop" data-close-player></div>
+      <div class="edg-modal__dialog edg-modal__dialog--player">
+        <button type="button" class="edg-modal__close" data-close-player aria-label="Đóng">×</button>
+        <div class="edg-player-header">
+          <h2 id="edg-player-title">Đang chơi</h2>
+        </div>
+        <div id="edg-player-stage"></div>
       </div>
     </div>
   </div>
@@ -1719,6 +1988,594 @@ const GAMES = [
 
 
 
+// Offline Web Audio SFX (zero external audio files)
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let _ctx = null;
+function playTone(freq = 520, duration = 0.12, type = 'sine', gainVal = 0.12) {
+  try {
+    if (!AudioCtx) return;
+    if (!_ctx) _ctx = new AudioCtx();
+    const osc = _ctx.createOscillator();
+    const gain = _ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, _ctx.currentTime);
+    gain.gain.setValueAtTime(gainVal, _ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, _ctx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(_ctx.destination);
+    osc.start();
+    osc.stop(_ctx.currentTime + duration);
+  } catch (_) {}
+}
+
+function playSuccess() {
+  playTone(523, 0.1, 'triangle');
+  setTimeout(() => playTone(659, 0.1, 'triangle'), 90);
+  setTimeout(() => playTone(784, 0.22, 'triangle'), 180);
+}
+
+function playFail() {
+  playTone(260, 0.15, 'sawtooth', 0.08);
+  setTimeout(() => playTone(190, 0.25, 'sawtooth', 0.08), 140);
+}
+
+function playTick() {
+  playTone(880, 0.03, 'sine', 0.05);
+}
+
+// LocalStorage state helper per game
+function loadGameState(sku, defaults) {
+  try {
+    const raw = localStorage.getItem(`edg_offline_${sku}`);
+    return raw ? { ...defaults, ...JSON.parse(raw) } : { ...defaults };
+  } catch (_) {
+    return { ...defaults };
+  }
+}
+
+function saveGameState(sku, state) {
+  try {
+    localStorage.setItem(`edg_offline_${sku}`, JSON.stringify(state));
+  } catch (_) {}
+}
+
+// 1. Timer Engine (G26)
+function mountTimer(root, game) {
+  let remaining = 60;
+  let total = 60;
+  let timerId = null;
+
+  root.innerHTML = `
+    <div class="edg-play-stage edg-play-stage--center">
+      <div class="edg-timer-display" id="edg-timer-val">01:00</div>
+      <div class="edg-timer-bar"><div class="edg-timer-bar__fill" id="edg-timer-fill" style="width:100%"></div></div>
+      <div class="edg-play-controls">
+        <button type="button" class="edg-clp-btn edg-clp-btn--navy" data-preset="30">30 giây</button>
+        <button type="button" class="edg-clp-btn edg-clp-btn--navy" data-preset="60">1 phút</button>
+        <button type="button" class="edg-clp-btn edg-clp-btn--navy" data-preset="180">3 phút</button>
+        <button type="button" class="edg-clp-btn edg-clp-btn--navy" data-preset="300">5 phút</button>
+      </div>
+      <div class="edg-play-controls">
+        <button type="button" class="edg-clp-btn edg-clp-btn--primary" id="edg-timer-start">▶ Bắt đầu</button>
+        <button type="button" class="edg-clp-btn edg-clp-btn--detail" id="edg-timer-pause">⏸ Tạm dừng</button>
+        <button type="button" class="edg-clp-btn edg-clp-btn--detail" id="edg-timer-reset">↺ Đặt lại</button>
+      </div>
+    </div>
+  `;
+
+  const valEl = root.querySelector('#edg-timer-val');
+  const fillEl = root.querySelector('#edg-timer-fill');
+  const render = () => {
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    valEl.textContent = `${m}:${s}`;
+    fillEl.style.width = `${total > 0 ? (remaining / total) * 100 : 0}%`;
+  };
+  const stop = () => {
+    if (timerId) clearInterval(timerId);
+    timerId = null;
+  };
+
+  root.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stop();
+      total = remaining = Number(btn.dataset.preset);
+      render();
+    });
+  });
+
+  root.querySelector('#edg-timer-start').addEventListener('click', () => {
+    if (timerId || remaining <= 0) return;
+    timerId = setInterval(() => {
+      remaining -= 1;
+      render();
+      if (remaining <= 5 && remaining > 0) playTick();
+      if (remaining <= 0) {
+        stop();
+        playSuccess();
+      }
+    }, 1000);
+  });
+
+  root.querySelector('#edg-timer-pause').addEventListener('click', stop);
+  root.querySelector('#edg-timer-reset').addEventListener('click', () => {
+    stop();
+    remaining = total;
+    render();
+  });
+
+  return stop;
+}
+
+// 2. Lucky Wheel Engine (G1, G3, G7, G17)
+function mountWheel(root, game) {
+  const defaultItems = game.items || ['An', 'Bình', 'Chi', 'Dũng', 'Hà', 'Khánh', 'Linh', 'Minh'];
+  let state = loadGameState(game.sku, { items: defaultItems });
+  let angle = 0;
+  let spinning = false;
+  const palette = ['#ff7a00', '#2563eb', '#16a34a', '#9333ea', '#e11d48', '#0891b2', '#ca8a04', '#4f46e5'];
+
+  root.innerHTML = `
+    <div class="edg-play-split">
+      <div class="edg-play-stage edg-play-stage--center">
+        <div class="edg-wheel-wrap">
+          <div class="edg-wheel-pointer">▼</div>
+          <canvas id="edg-wheel-canvas" width="380" height="380"></canvas>
+        </div>
+        <div class="edg-play-result" id="edg-wheel-result">Bấm "Quay ngay" để bắt đầu!</div>
+        <button type="button" class="edg-clp-btn edg-clp-btn--primary" id="edg-wheel-spin">🎡 Quay ngay</button>
+      </div>
+      <div class="edg-play-sidebar">
+        <h4>Danh sách ô quay (mỗi dòng 1 mục)</h4>
+        <textarea id="edg-wheel-items" rows="10">${state.items.join('\n')}</textarea>
+        <button type="button" class="edg-clp-btn edg-clp-btn--navy edg-clp-btn--block" id="edg-wheel-save">💾 Lưu danh sách</button>
+      </div>
+    </div>
+  `;
+
+  const canvas = root.querySelector('#edg-wheel-canvas');
+  const ctx = canvas.getContext('2d');
+  const resultEl = root.querySelector('#edg-wheel-result');
+
+  function drawWheel() {
+    const items = state.items.length ? state.items : ['Trống'];
+    const slice = (Math.PI * 2) / items.length;
+    const cx = 190;
+    const cy = 190;
+    const r = 178;
+    ctx.clearRect(0, 0, 380, 380);
+    items.forEach((label, i) => {
+      const start = angle + i * slice;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, start, start + slice);
+      ctx.fillStyle = palette[i % palette.length];
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(start + slice / 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(label.slice(0, 18), r - 14, 5);
+      ctx.restore();
+    });
+  }
+
+  drawWheel();
+
+  root.querySelector('#edg-wheel-spin').addEventListener('click', () => {
+    if (spinning || !state.items.length) return;
+    spinning = true;
+    const extra = Math.random() * Math.PI * 2 + Math.PI * 10;
+    const startAngle = angle;
+    const target = startAngle + extra;
+    const startTime = performance.now();
+    const duration = 3400;
+
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      angle = startAngle + (target - startAngle) * ease;
+      drawWheel();
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        spinning = false;
+        const slice = (Math.PI * 2) / state.items.length;
+        const norm = (((-Math.PI / 2 - angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const idx = Math.floor(norm / slice) % state.items.length;
+        resultEl.textContent = `🎉 Kết quả: ${state.items[idx]}`;
+        playSuccess();
+      }
+    }
+    requestAnimationFrame(step);
+  });
+
+  root.querySelector('#edg-wheel-save').addEventListener('click', () => {
+    const lines = root.querySelector('#edg-wheel-items').value.split('\n').map((s) => s.trim()).filter(Boolean);
+    if (lines.length) {
+      state.items = lines;
+      saveGameState(game.sku, state);
+      drawWheel();
+      resultEl.textContent = `Đã lưu ${lines.length} mục!`;
+    }
+  });
+}
+
+// 3. Race Engine (G4, G6, G15, G27)
+function mountRace(root, game) {
+  const icon = game.sku === 'G4' ? '🦆' : game.sku === 'G27' ? '🦌' : game.sku === 'G15' ? '🚀' : '🏃';
+  const defaultRacers = game.items || ['Đội Đỏ', 'Đội Xanh', 'Đội Vàng', 'Đội Tím'];
+  let state = loadGameState(game.sku, { racers: defaultRacers });
+  let progress = state.racers.map(() => 0);
+  let rafId = null;
+
+  root.innerHTML = `
+    <div class="edg-play-stage">
+      <div class="edg-race-track" id="edg-race-track"></div>
+      <div class="edg-play-result" id="edg-race-result">Bấm "Xuất phát" để bắt đầu cuộc đua!</div>
+      <div class="edg-play-controls">
+        <button type="button" class="edg-clp-btn edg-clp-btn--primary" id="edg-race-start">🏁 Xuất phát</button>
+        <button type="button" class="edg-clp-btn edg-clp-btn--detail" id="edg-race-reset">↺ Đua lại</button>
+      </div>
+    </div>
+  `;
+
+  const trackEl = root.querySelector('#edg-race-track');
+  const resultEl = root.querySelector('#edg-race-result');
+  const colors = ['#ef4444', '#2563eb', '#eab308', '#9333ea', '#16a34a', '#ec4899'];
+
+  function renderTrack() {
+    trackEl.innerHTML = state.racers
+      .map(
+        (name, i) => `
+      <div class="edg-race-lane">
+        <span class="edg-race-label">${name}</span>
+        <div class="edg-race-bar">
+          <div class="edg-race-runner" style="left:calc(${Math.min(progress[i], 92)}% ); background:${colors[i % colors.length]}">
+            ${icon}
+          </div>
+        </div>
+      </div>
+    `
+      )
+      .join('');
+  }
+
+  renderTrack();
+
+  root.querySelector('#edg-race-start').addEventListener('click', () => {
+    if (rafId) return;
+    progress = state.racers.map(() => 0);
+    resultEl.textContent = 'Đang đua...';
+    function tick() {
+      let winner = -1;
+      for (let i = 0; i < progress.length; i++) {
+        progress[i] += Math.random() * 1.45 + 0.2;
+        if (progress[i] >= 92 && winner === -1) winner = i;
+      }
+      renderTrack();
+      if (winner !== -1) {
+        rafId = null;
+        resultEl.textContent = `🏆 Chiến thắng: ${state.racers[winner]}!`;
+        playSuccess();
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  });
+
+  root.querySelector('#edg-race-reset').addEventListener('click', () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    progress = state.racers.map(() => 0);
+    resultEl.textContent = 'Sẵn sàng xuất phát!';
+    renderTrack();
+  });
+
+  return () => {
+    if (rafId) cancelAnimationFrame(rafId);
+  };
+}
+
+// 4. Quiz / Millionaire / Tug-of-War / Math Engine
+function mountQuiz(root, game) {
+  const defaultQuestions = game.questions || [
+    { q: 'Thủ đô của Việt Nam là gì?', options: ['Hà Nội', 'TP.HCM', 'Đà Nẵng', 'Huế'], answer: 0 },
+    { q: '12 × 8 bằng bao nhiêu?', options: ['84', '96', '108', '88'], answer: 1 },
+    { q: 'Hành tinh nào gần Mặt Trời nhất?', options: ['Sao Kim', 'Trái Đất', 'Sao Thủy', 'Sao Hỏa'], answer: 2 },
+    { q: 'Từ nào viết đúng chính tả?', options: ['Dành giật', 'Giành dật', 'Rành giật', 'Dành dật'], answer: 0 },
+  ];
+  let idx = 0;
+  let score = 0;
+  let teamA = 50;
+
+  const isTug = game.sku === 'G14';
+
+  function renderQ() {
+    if (idx >= defaultQuestions.length) {
+      root.innerHTML = `
+        <div class="edg-play-stage edg-play-stage--center">
+          <h2>🎉 Hoàn thành!</h2>
+          <p class="edg-play-result">Điểm của bạn: <strong>${score} / ${defaultQuestions.length}</strong></p>
+          <button type="button" class="edg-clp-btn edg-clp-btn--primary" id="edg-quiz-restart">↺ Chơi lại</button>
+        </div>
+      `;
+      root.querySelector('#edg-quiz-restart').addEventListener('click', () => {
+        idx = 0;
+        score = 0;
+        teamA = 50;
+        renderQ();
+      });
+      return;
+    }
+
+    const item = defaultQuestions[idx];
+    root.innerHTML = `
+      <div class="edg-play-stage">
+        <div class="edg-quiz-meta">
+          <span>Câu ${idx + 1} / ${defaultQuestions.length}</span>
+          <span>Điểm: <strong>${score}</strong></span>
+        </div>
+        ${
+          isTug
+            ? `<div class="edg-tug-bar"><div class="edg-tug-a" style="width:${teamA}%">Đội A (${teamA}%)</div><div class="edg-tug-b">Đội B</div></div>`
+            : ''
+        }
+        <h3 class="edg-quiz-q">${item.q}</h3>
+        <div class="edg-quiz-options">
+          ${item.options
+            .map(
+              (opt, i) => `
+            <button type="button" class="edg-quiz-opt" data-opt="${i}">
+              <strong>${String.fromCharCode(65 + i)}.</strong> ${opt}
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+        <div class="edg-play-result" id="edg-quiz-feedback">Chọn một đáp án!</div>
+      </div>
+    `;
+
+    root.querySelectorAll('[data-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = Number(btn.dataset.opt);
+        const fb = root.querySelector('#edg-quiz-feedback');
+        root.querySelectorAll('[data-opt]').forEach((b) => (b.disabled = true));
+        if (chosen === item.answer) {
+          btn.classList.add('is-correct');
+          score += 1;
+          teamA = Math.min(90, teamA + 15);
+          fb.textContent = '✅ Chính xác!';
+          playSuccess();
+        } else {
+          btn.classList.add('is-wrong');
+          root.querySelector(`[data-opt="${item.answer}"]`)?.classList.add('is-correct');
+          teamA = Math.max(10, teamA - 15);
+          fb.textContent = `❌ Chưa đúng! Đáp án đúng là ${String.fromCharCode(65 + item.answer)}.`;
+          playFail();
+        }
+        setTimeout(() => {
+          idx += 1;
+          renderQ();
+        }, 1200);
+      });
+    });
+  }
+
+  renderQ();
+}
+
+// 5. Mystery Box / Memory / Word Scramble Engine (G11, G12, G16, G18, G21)
+function mountInteractiveCards(root, game) {
+  if (game.sku === 'G11') {
+    // Memory match
+    const icons = ['🍎', '🚀', '🐶', '🌟', '🎵', '📚'];
+    let deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+    let flipped = [];
+    let matched = new Set();
+
+    root.innerHTML = `
+      <div class="edg-play-stage edg-play-stage--center">
+        <div class="edg-memory-grid" id="edg-mem-grid"></div>
+        <div class="edg-play-result" id="edg-mem-res">Tìm tất cả 6 cặp hình giống nhau!</div>
+      </div>
+    `;
+    const grid = root.querySelector('#edg-mem-grid');
+    const res = root.querySelector('#edg-mem-res');
+
+    function draw() {
+      grid.innerHTML = deck
+        .map((sym, i) => {
+          const open = flipped.includes(i) || matched.has(i);
+          return `<button type="button" class="edg-mem-card ${open ? 'is-open' : ''}" data-idx="${i}">${open ? sym : '❓'}</button>`;
+        })
+        .join('');
+      grid.querySelectorAll('[data-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.idx);
+          if (flipped.length >= 2 || flipped.includes(i) || matched.has(i)) return;
+          flipped.push(i);
+          playTick();
+          draw();
+          if (flipped.length === 2) {
+            const [a, b] = flipped;
+            if (deck[a] === deck[b]) {
+              matched.add(a);
+              matched.add(b);
+              flipped = [];
+              playSuccess();
+              draw();
+              if (matched.size === deck.length) res.textContent = '🎉 Xuất sắc! Bạn đã mở hết toàn bộ cặp thẻ!';
+            } else {
+              setTimeout(() => {
+                flipped = [];
+                draw();
+              }, 700);
+            }
+          }
+        });
+      });
+    }
+    draw();
+    return;
+  }
+
+  if (game.sku === 'G21') {
+    // Word scramble
+    const words = ['Học', 'tập', 'vui', 'vẻ', 'mỗi', 'ngày'];
+    let pool = [...words].sort(() => Math.random() - 0.5);
+    let chosen = [];
+    root.innerHTML = `
+      <div class="edg-play-stage edg-play-stage--center">
+        <p>Ghép các từ sau thành câu hoàn chỉnh:</p>
+        <div class="edg-word-answer" id="edg-word-ans"></div>
+        <div class="edg-word-pool" id="edg-word-pool"></div>
+        <div class="edg-play-result" id="edg-word-res">Chọn từng từ theo đúng thứ tự!</div>
+        <button type="button" class="edg-clp-btn edg-clp-btn--detail" id="edg-word-reset">↺ Làm lại</button>
+      </div>
+    `;
+    const ansEl = root.querySelector('#edg-word-ans');
+    const poolEl = root.querySelector('#edg-word-pool');
+    const resEl = root.querySelector('#edg-word-res');
+
+    function renderWords() {
+      ansEl.innerHTML = chosen.map((w) => `<span class="edg-word-chip">${w}</span>`).join('') || '<em>...</em>';
+      poolEl.innerHTML = pool
+        .map((w, i) => `<button type="button" class="edg-clp-tag-pill" data-w="${i}">${w}</button>`)
+        .join('');
+      poolEl.querySelectorAll('[data-w]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.w);
+          chosen.push(pool.splice(idx, 1)[0]);
+          playTick();
+          renderWords();
+          if (pool.length === 0) {
+            if (chosen.join(' ') === words.join(' ')) {
+              resEl.textContent = '🎉 Chính xác: "Học tập vui vẻ mỗi ngày"!';
+              playSuccess();
+            } else {
+              resEl.textContent = '❌ Thứ tự chưa đúng, thử lại nhé!';
+              playFail();
+            }
+          }
+        });
+      });
+    }
+    renderWords();
+    root.querySelector('#edg-word-reset').addEventListener('click', () => {
+      pool = [...words].sort(() => Math.random() - 0.5);
+      chosen = [];
+      resEl.textContent = 'Chọn từng từ theo đúng thứ tự!';
+      renderWords();
+    });
+    return;
+  }
+
+  // Mystery Boxes (G12, G16, G18)
+  const rewards = ['+10 điểm ⭐', '+20 điểm 🏆', 'Trả lời 1 câu hỏi ❓', 'Mất lượt 😅', 'Nhân đôi điểm 🔥', '+15 điểm 🎁'];
+  const boxes = Array.from({ length: 6 }, (_, i) => ({
+    id: i + 1,
+    reward: rewards[i % rewards.length],
+    opened: false,
+  })).sort(() => Math.random() - 0.5);
+
+  root.innerHTML = `
+    <div class="edg-play-stage edg-play-stage--center">
+      <div class="edg-box-grid" id="edg-box-grid"></div>
+      <div class="edg-play-result" id="edg-box-res">Chọn một hộp quà bất kỳ để mở!</div>
+    </div>
+  `;
+  const grid = root.querySelector('#edg-box-grid');
+  const res = root.querySelector('#edg-box-res');
+
+  function drawBoxes() {
+    grid.innerHTML = boxes
+      .map(
+        (b, i) => `
+      <button type="button" class="edg-gift-box ${b.opened ? 'is-open' : ''}" data-box="${i}">
+        ${b.opened ? b.reward : `🎁 Hộp ${i + 1}`}
+      </button>
+    `
+      )
+      .join('');
+    grid.querySelectorAll('[data-box]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const b = boxes[Number(btn.dataset.box)];
+        if (b.opened) return;
+        b.opened = true;
+        playSuccess();
+        res.textContent = `Bạn mở được: ${b.reward}`;
+        drawBoxes();
+      });
+    });
+  }
+  drawBoxes();
+}
+
+// 6. Classroom Action / Reflex Engine (G23, G24)
+function mountActionGame(root, game) {
+  let tension = 0;
+  let over = false;
+  const limit = 100;
+
+  root.innerHTML = `
+    <div class="edg-play-stage edg-play-stage--center">
+      <div class="edg-action-emoji" id="edg-act-emoji">${game.sku === 'G23' ? '🐶💤' : '🙈🐐'}</div>
+      <div class="edg-timer-bar"><div class="edg-timer-bar__fill" id="edg-act-fill" style="width:0%"></div></div>
+      <div class="edg-play-result" id="edg-act-res">Bấm nút bên dưới sau mỗi lượt trả lời!</div>
+      <div class="edg-play-controls">
+        <button type="button" class="edg-clp-btn edg-clp-btn--primary" id="edg-act-step">⚡ Tiếp tục lượt</button>
+        <button type="button" class="edg-clp-btn edg-clp-btn--detail" id="edg-act-reset">↺ Chơi lại</button>
+      </div>
+    </div>
+  `;
+
+  const emoji = root.querySelector('#edg-act-emoji');
+  const fill = root.querySelector('#edg-act-fill');
+  const res = root.querySelector('#edg-act-res');
+
+  root.querySelector('#edg-act-step').addEventListener('click', () => {
+    if (over) return;
+    tension = Math.min(limit, tension + Math.floor(Math.random() * 28) + 10);
+    fill.style.width = `${tension}%`;
+    if (tension >= limit) {
+      over = true;
+      emoji.textContent = game.sku === 'G23' ? '🐶💢 GÂU!' : '🎉 BẮT ĐƯỢC DÊ!';
+      res.textContent = game.sku === 'G23' ? 'LuLu tỉnh dậy rồi! Người chơi lượt này thực hiện thử thách!' : 'Tuyệt vời! Đã tìm thấy mục tiêu!';
+      playFail();
+    } else {
+      playTick();
+      res.textContent = `An toàn! Mức cảnh báo: ${tension}%`;
+    }
+  });
+
+  root.querySelector('#edg-act-reset').addEventListener('click', () => {
+    over = false;
+    tension = 0;
+    fill.style.width = '0%';
+    emoji.textContent = game.sku === 'G23' ? '🐶💤' : '🙈🐐';
+    res.textContent = 'Bấm nút bên dưới sau mỗi lượt trả lời!';
+  });
+}
+
+function launchOfflineGame(root, game) {
+  if (game.sku === 'G26') return mountTimer(root, game);
+  if (['G1', 'G3', 'G7', 'G17'].includes(game.sku)) return mountWheel(root, game);
+  if (['G4', 'G6', 'G15', 'G27'].includes(game.sku)) return mountRace(root, game);
+  if (['G11', 'G12', 'G16', 'G18', 'G21'].includes(game.sku)) return mountInteractiveCards(root, game);
+  if (['G23', 'G24'].includes(game.sku)) return mountActionGame(root, game);
+  return mountQuiz(root, game);
+}
+
+
 const gridEl = document.getElementById('edg-combo-games-grid');
 const countEl = document.getElementById('edg-combo-search-count');
 const searchInput = document.getElementById('edg-combo-game-search');
@@ -1728,9 +2585,13 @@ const tagPills = document.querySelectorAll('#edg-combo-tag-pills .edg-clp-tag-pi
 
 const detailModal = document.getElementById('edg-game-detail-modal');
 const detailBodyEl = document.getElementById('edg-game-detail-body');
+const playerModal = document.getElementById('edg-game-player-modal');
+const playerTitleEl = document.getElementById('edg-player-title');
+const playerStageEl = document.getElementById('edg-player-stage');
 
 let activeTag = '';
 let activeType = '';
+let activeCleanup = null;
 
 function normalizeText(str = '') {
   return str
@@ -1739,6 +2600,24 @@ function normalizeText(str = '') {
     .replace(/đ/g, 'd')
     .replace(/Đ/g, 'D')
     .toLowerCase();
+}
+
+const THUMB_PALETTES = [
+  ['#0f172a', '#2563eb'],
+  ['#1e293b', '#ff7a00'],
+  ['#14532d', '#16a34a'],
+  ['#4c1d95', '#7c3aed'],
+  ['#881337', '#e11d48'],
+  ['#164e63', '#0891b2'],
+];
+
+function makeOfflineThumb(game) {
+  const [c1, c2] = THUMB_PALETTES[game.index % THUMB_PALETTES.length];
+  const emojiMatch = game.title.match(/^(\p{Emoji_Presentation}|\p{Extended_Pictographic})/u);
+  const emoji = emojiMatch ? emojiMatch[0] : '🎮';
+  const safeTitle = game.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').slice(0, 26);
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${c1}'/><stop offset='100%' stop-color='${c2}'/></linearGradient></defs><rect width='640' height='360' fill='url(#g)'/><circle cx='540' cy='70' r='90' fill='rgba(255,255,255,0.08)'/><circle cx='90' cy='310' r='70' fill='rgba(255,255,255,0.06)'/><text x='320' y='170' font-size='92' text-anchor='middle'>${emoji}</text><text x='320' y='245' font-family='sans-serif' font-size='24' font-weight='bold' fill='white' text-anchor='middle'>${safeTitle}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
 function renderGames() {
@@ -1762,15 +2641,12 @@ function renderGames() {
       const badgeClass = isWeb
         ? 'edg-clp-game-card__included-tag'
         : 'edg-clp-game-card__included-tag edg-clp-game-card__included-tag--offline';
-      const badgeLabel = isWeb ? 'HTML5 Web' : 'Offline Pack';
-      const trialAction = g.trialUrl
-        ? `<a href="${g.trialUrl}" target="_blank" rel="noopener noreferrer" class="edg-clp-game-btn edg-clp-game-btn--trial">▶ Chơi thử</a>`
-        : `<button type="button" class="edg-clp-game-btn edg-clp-game-btn--trial" data-open-detail="${g.index}">📦 Chi tiết</button>`;
+      const badgeLabel = isWeb ? 'HTML5 Offline' : 'Activity Offline';
 
       return `
         <article class="edg-clp-game-card">
           <div class="edg-clp-game-card__media">
-            <img src="${g.img}" alt="${g.title}" loading="lazy" />
+            <img src="${makeOfflineThumb(g)}" alt="${g.title}" />
             <span class="edg-clp-game-card__sku">${g.sku}</span>
             <span class="${badgeClass}">${badgeLabel}</span>
           </div>
@@ -1778,7 +2654,9 @@ function renderGames() {
             <h3 class="edg-clp-game-card__title">${g.title}</h3>
             <p class="edg-clp-game-card__desc">${g.shortDesc || g.summary}</p>
             <div class="edg-clp-game-card__actions">
-              ${trialAction}
+              <button type="button" class="edg-clp-game-btn edg-clp-game-btn--trial" data-play-offline="${g.index}">
+                ▶ Chơi Offline
+              </button>
               <button type="button" class="edg-clp-game-btn edg-clp-game-btn--detail" data-open-detail="${g.index}">
                 🔍 Kỹ thuật
               </button>
@@ -1788,6 +2666,27 @@ function renderGames() {
       `;
     })
     .join('');
+}
+
+function openOfflinePlayer(index) {
+  const g = GAMES.find((item) => item.index === Number(index));
+  if (!g) return;
+  if (typeof activeCleanup === 'function') {
+    activeCleanup();
+    activeCleanup = null;
+  }
+  playerTitleEl.textContent = `${g.title} (${g.sku})`;
+  activeCleanup = launchOfflineGame(playerStageEl, g) || null;
+  toggleModal(playerModal, true);
+}
+
+function closeOfflinePlayer() {
+  if (typeof activeCleanup === 'function') {
+    activeCleanup();
+    activeCleanup = null;
+  }
+  playerStageEl.innerHTML = '';
+  toggleModal(playerModal, false);
 }
 
 function openGameDetail(index) {
@@ -1800,31 +2699,23 @@ function openGameDetail(index) {
   if (g.scripts.some((s) => s.includes('mathjax'))) techList.push('MathJax');
   if (g.scripts.some((s) => s.includes('createjs'))) techList.push('CreateJS');
   if (g.scripts.some((s) => s.includes('confetti'))) techList.push('Canvas Confetti');
-  if (!techList.length) techList.push(g.type === 'web_html5' ? 'DOM / CSS / JS' : 'Offline PowerPoint / ZIP');
+  if (!techList.length) techList.push(g.type === 'web_html5' ? 'DOM / CSS / JS' : 'Offline Activity');
 
   detailBodyEl.innerHTML = `
-    <span class="edg-clp-eyebrow">${g.sku} · ${g.type === 'web_html5' ? 'Web HTML5' : 'Offline Pack'}</span>
+    <span class="edg-clp-eyebrow">${g.sku} · 100% Offline</span>
     <h2 id="edg-detail-title">${g.title}</h2>
     <p>${g.summary || g.shortDesc}</p>
     <div class="edg-detail-meta">
-      <div><strong>Công nghệ phát hiện:</strong> ${techList.join(', ')}</div>
-      <div><strong>Storage Key (localStorage):</strong> <code>${g.storageKey || 'Không dùng / In-memory'}</code></div>
-      <div><strong>Thư mục Plugin gốc:</strong> <code>${g.pluginPath || 'Offline package (no web runtime)'}</code></div>
-      <div><strong>Scripts chính:</strong> ${g.scripts.length ? g.scripts.map((s) => `<code>${s}</code>`).join(' ') : '<em>Không có</em>'}</div>
+      <div><strong>Công nghệ:</strong> ${techList.join(', ')}</div>
+      <div><strong>Storage Key (localStorage):</strong> <code>edg_offline_${g.sku}</code></div>
+      <div><strong>Chế độ chạy:</strong> Chạy hoàn toàn cục bộ trên trình duyệt (không cần Internet)</div>
     </div>
     <div class="edg-clp-game-card__actions">
-      ${
-        g.trialUrl
-          ? `<a href="${g.trialUrl}" target="_blank" rel="noopener noreferrer" class="edg-clp-btn edg-clp-btn--primary">▶ Mở bản chơi thử</a>`
-          : ''
-      }
-      <a href="${g.detailUrl}" target="_blank" rel="noopener noreferrer" class="edg-clp-btn edg-clp-btn--navy">🌐 Xem trang gốc</a>
+      <button type="button" class="edg-clp-btn edg-clp-btn--primary" data-play-offline="${g.index}">▶ Chơi ngay (Offline)</button>
     </div>
   `;
 
-  detailModal.classList.add('is-open');
-  detailModal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  toggleModal(detailModal, true);
 }
 
 function toggleModal(modal, open) {
@@ -1860,6 +2751,14 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-close-game-detail]')) {
     toggleModal(detailModal, false);
   }
+  if (e.target.closest('[data-close-player]')) {
+    closeOfflinePlayer();
+  }
+  const playBtn = e.target.closest('[data-play-offline]');
+  if (playBtn) {
+    toggleModal(detailModal, false);
+    openOfflinePlayer(playBtn.dataset.playOffline);
+  }
   const detailBtn = e.target.closest('[data-open-detail]');
   if (detailBtn) {
     openGameDetail(detailBtn.dataset.openDetail);
@@ -1869,6 +2768,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     toggleModal(detailModal, false);
+    closeOfflinePlayer();
   }
 });
 

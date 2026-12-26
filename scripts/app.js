@@ -1,4 +1,5 @@
 import { GAMES } from '../data/games.js';
+import { launchOfflineGame } from './engines.js';
 
 const gridEl = document.getElementById('edg-combo-games-grid');
 const countEl = document.getElementById('edg-combo-search-count');
@@ -9,9 +10,13 @@ const tagPills = document.querySelectorAll('#edg-combo-tag-pills .edg-clp-tag-pi
 
 const detailModal = document.getElementById('edg-game-detail-modal');
 const detailBodyEl = document.getElementById('edg-game-detail-body');
+const playerModal = document.getElementById('edg-game-player-modal');
+const playerTitleEl = document.getElementById('edg-player-title');
+const playerStageEl = document.getElementById('edg-player-stage');
 
 let activeTag = '';
 let activeType = '';
+let activeCleanup = null;
 
 function normalizeText(str = '') {
   return str
@@ -20,6 +25,24 @@ function normalizeText(str = '') {
     .replace(/đ/g, 'd')
     .replace(/Đ/g, 'D')
     .toLowerCase();
+}
+
+const THUMB_PALETTES = [
+  ['#0f172a', '#2563eb'],
+  ['#1e293b', '#ff7a00'],
+  ['#14532d', '#16a34a'],
+  ['#4c1d95', '#7c3aed'],
+  ['#881337', '#e11d48'],
+  ['#164e63', '#0891b2'],
+];
+
+function makeOfflineThumb(game) {
+  const [c1, c2] = THUMB_PALETTES[game.index % THUMB_PALETTES.length];
+  const emojiMatch = game.title.match(/^(\p{Emoji_Presentation}|\p{Extended_Pictographic})/u);
+  const emoji = emojiMatch ? emojiMatch[0] : '🎮';
+  const safeTitle = game.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').slice(0, 26);
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${c1}'/><stop offset='100%' stop-color='${c2}'/></linearGradient></defs><rect width='640' height='360' fill='url(#g)'/><circle cx='540' cy='70' r='90' fill='rgba(255,255,255,0.08)'/><circle cx='90' cy='310' r='70' fill='rgba(255,255,255,0.06)'/><text x='320' y='170' font-size='92' text-anchor='middle'>${emoji}</text><text x='320' y='245' font-family='sans-serif' font-size='24' font-weight='bold' fill='white' text-anchor='middle'>${safeTitle}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
 function renderGames() {
@@ -43,15 +66,12 @@ function renderGames() {
       const badgeClass = isWeb
         ? 'edg-clp-game-card__included-tag'
         : 'edg-clp-game-card__included-tag edg-clp-game-card__included-tag--offline';
-      const badgeLabel = isWeb ? 'HTML5 Web' : 'Offline Pack';
-      const trialAction = g.trialUrl
-        ? `<a href="${g.trialUrl}" target="_blank" rel="noopener noreferrer" class="edg-clp-game-btn edg-clp-game-btn--trial">▶ Chơi thử</a>`
-        : `<button type="button" class="edg-clp-game-btn edg-clp-game-btn--trial" data-open-detail="${g.index}">📦 Chi tiết</button>`;
+      const badgeLabel = isWeb ? 'HTML5 Offline' : 'Activity Offline';
 
       return `
         <article class="edg-clp-game-card">
           <div class="edg-clp-game-card__media">
-            <img src="${g.img}" alt="${g.title}" loading="lazy" />
+            <img src="${makeOfflineThumb(g)}" alt="${g.title}" />
             <span class="edg-clp-game-card__sku">${g.sku}</span>
             <span class="${badgeClass}">${badgeLabel}</span>
           </div>
@@ -59,7 +79,9 @@ function renderGames() {
             <h3 class="edg-clp-game-card__title">${g.title}</h3>
             <p class="edg-clp-game-card__desc">${g.shortDesc || g.summary}</p>
             <div class="edg-clp-game-card__actions">
-              ${trialAction}
+              <button type="button" class="edg-clp-game-btn edg-clp-game-btn--trial" data-play-offline="${g.index}">
+                ▶ Chơi Offline
+              </button>
               <button type="button" class="edg-clp-game-btn edg-clp-game-btn--detail" data-open-detail="${g.index}">
                 🔍 Kỹ thuật
               </button>
@@ -69,6 +91,27 @@ function renderGames() {
       `;
     })
     .join('');
+}
+
+function openOfflinePlayer(index) {
+  const g = GAMES.find((item) => item.index === Number(index));
+  if (!g) return;
+  if (typeof activeCleanup === 'function') {
+    activeCleanup();
+    activeCleanup = null;
+  }
+  playerTitleEl.textContent = `${g.title} (${g.sku})`;
+  activeCleanup = launchOfflineGame(playerStageEl, g) || null;
+  toggleModal(playerModal, true);
+}
+
+function closeOfflinePlayer() {
+  if (typeof activeCleanup === 'function') {
+    activeCleanup();
+    activeCleanup = null;
+  }
+  playerStageEl.innerHTML = '';
+  toggleModal(playerModal, false);
 }
 
 function openGameDetail(index) {
@@ -81,31 +124,23 @@ function openGameDetail(index) {
   if (g.scripts.some((s) => s.includes('mathjax'))) techList.push('MathJax');
   if (g.scripts.some((s) => s.includes('createjs'))) techList.push('CreateJS');
   if (g.scripts.some((s) => s.includes('confetti'))) techList.push('Canvas Confetti');
-  if (!techList.length) techList.push(g.type === 'web_html5' ? 'DOM / CSS / JS' : 'Offline PowerPoint / ZIP');
+  if (!techList.length) techList.push(g.type === 'web_html5' ? 'DOM / CSS / JS' : 'Offline Activity');
 
   detailBodyEl.innerHTML = `
-    <span class="edg-clp-eyebrow">${g.sku} · ${g.type === 'web_html5' ? 'Web HTML5' : 'Offline Pack'}</span>
+    <span class="edg-clp-eyebrow">${g.sku} · 100% Offline</span>
     <h2 id="edg-detail-title">${g.title}</h2>
     <p>${g.summary || g.shortDesc}</p>
     <div class="edg-detail-meta">
-      <div><strong>Công nghệ phát hiện:</strong> ${techList.join(', ')}</div>
-      <div><strong>Storage Key (localStorage):</strong> <code>${g.storageKey || 'Không dùng / In-memory'}</code></div>
-      <div><strong>Thư mục Plugin gốc:</strong> <code>${g.pluginPath || 'Offline package (no web runtime)'}</code></div>
-      <div><strong>Scripts chính:</strong> ${g.scripts.length ? g.scripts.map((s) => `<code>${s}</code>`).join(' ') : '<em>Không có</em>'}</div>
+      <div><strong>Công nghệ:</strong> ${techList.join(', ')}</div>
+      <div><strong>Storage Key (localStorage):</strong> <code>edg_offline_${g.sku}</code></div>
+      <div><strong>Chế độ chạy:</strong> Chạy hoàn toàn cục bộ trên trình duyệt (không cần Internet)</div>
     </div>
     <div class="edg-clp-game-card__actions">
-      ${
-        g.trialUrl
-          ? `<a href="${g.trialUrl}" target="_blank" rel="noopener noreferrer" class="edg-clp-btn edg-clp-btn--primary">▶ Mở bản chơi thử</a>`
-          : ''
-      }
-      <a href="${g.detailUrl}" target="_blank" rel="noopener noreferrer" class="edg-clp-btn edg-clp-btn--navy">🌐 Xem trang gốc</a>
+      <button type="button" class="edg-clp-btn edg-clp-btn--primary" data-play-offline="${g.index}">▶ Chơi ngay (Offline)</button>
     </div>
   `;
 
-  detailModal.classList.add('is-open');
-  detailModal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  toggleModal(detailModal, true);
 }
 
 function toggleModal(modal, open) {
@@ -141,6 +176,14 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-close-game-detail]')) {
     toggleModal(detailModal, false);
   }
+  if (e.target.closest('[data-close-player]')) {
+    closeOfflinePlayer();
+  }
+  const playBtn = e.target.closest('[data-play-offline]');
+  if (playBtn) {
+    toggleModal(detailModal, false);
+    openOfflinePlayer(playBtn.dataset.playOffline);
+  }
   const detailBtn = e.target.closest('[data-open-detail]');
   if (detailBtn) {
     openGameDetail(detailBtn.dataset.openDetail);
@@ -150,6 +193,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     toggleModal(detailModal, false);
+    closeOfflinePlayer();
   }
 });
 
