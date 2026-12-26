@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Combo Game Học Tập — Interactive Classroom Games</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --clp-primary: #ff7a00;
+  --clp-primary-hover: #e56d00;
+  --clp-navy: #0f172a;
+  --clp-navy-soft: #1e293b;
+  --clp-accent: #2563eb;
+  --clp-green: #16a34a;
+  --clp-green-bg: #ecfdf5;
+  --clp-green-border: #86efac;
+  --clp-ink: #0f172a;
+  --clp-muted: #475569;
+  --clp-line: #e2e8f0;
+  --clp-bg-soft: #f8fafc;
+  --clp-radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--clp-ink);
+  background: var(--clp-bg-soft);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+}
+
+.edg-clp-wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Topbar & Header */
+.edg-topbar {
+  background: #1a365d;
+  color: #fff;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.edg-topbar__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.edg-topbar__badge {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.edg-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #fff;
+  border-bottom: 1px solid var(--clp-line);
+}
+
+.edg-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 16px;
+}
+
+.edg-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--clp-navy);
+  font-size: 20px;
+}
+
+.edg-brand__mark {
+  font-size: 26px;
+}
+
+.edg-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.edg-nav a {
+  text-decoration: none;
+  color: #334155;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.edg-nav a:hover {
+  color: var(--clp-primary);
+}
+
+.edg-nav__cta {
+  background: var(--clp-primary);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.edg-cart-btn {
+  background: var(--clp-bg-soft);
+  border: 1px solid var(--clp-line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Hero */
+.edg-clp-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  color: #fff;
+  padding: 48px 0 56px;
+}
+
+.edg-clp-breadcrumb {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 20px;
+}
+
+.edg-clp-breadcrumb a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.edg-clp-hero__grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.edg-clp-eyebrow {
+  display: inline-block;
+  background: rgba(250, 204, 21, 0.16);
+  color: #fde047;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.edg-clp-hero h1 {
+  font-size: 40px;
+  line-height: 1.18;
+  margin-bottom: 14px;
+}
+
+.edg-clp-hero__lead {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 16.5px;
+  margin: 0 0 24px;
+}
+
+.edg-clp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.edg-clp-hero__stats {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.edg-clp-hero__stats li {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.edg-clp-hero__stats strong {
+  font-size: 20px;
+  color: #fff;
+}
+
+.edg-clp-hero__panel {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--clp-radius);
+  padding: 24px;
+  backdrop-filter: blur(8px);
+}
+
+.edg-clp-hero__panel h3 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.edg-clp-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  gap: 10px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Buttons */
+.edg-clp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.edg-clp-btn:hover {
+  transform: translateY(-1px);
+}
+
+.edg-clp-btn--primary {
+  background: var(--clp-primary);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(255, 106, 0, 0.32);
+}
+
+.edg-clp-btn--primary:hover {
+  background: var(--clp-primary-hover);
+}
+
+.edg-clp-btn--ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.edg-clp-btn--navy {
+  background: var(--clp-navy);
+  color: #fff;
+}
+
+.edg-clp-btn--block {
+  width: 100%;
+}
+
+/* Catalog */
+.edg-clp-catalog {
+  padding: 48px 0 60px;
+}
+
+.edg-clp-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.edg-clp-section-head h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.edg-clp-section-sub {
+  margin: 0;
+  color: var(--clp-muted);
+}
+
+.edg-clp-count-badge {
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.edg-clp-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.edg-clp-search-box input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--clp-line);
+  font-size: 14.5px;
+  background: #fff;
+}
+
+.edg-clp-filters {
+  display: flex;
+  gap: 10px;
+}
+
+.edg-clp-filters select {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--clp-line);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--clp-ink);
+}
+
+.edg-clp-tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.edg-clp-tag-pill {
+  border: 1px solid var(--clp-line);
+  background: #fff;
+  color: var(--clp-muted);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edg-clp-tag-pill.is-active {
+  background: var(--clp-navy);
+  color: #fff;
+  border-color: var(--clp-navy);
+}
+
+/* Grid & Cards */
+.edg-clp-games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.edg-clp-game-card {
+  background: #fff;
+  border: 1px solid var(--clp-line);
+  border-radius: var(--clp-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.edg-clp-game-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+}
+
+.edg-clp-game-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.edg-clp-game-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.edg-clp-game-card__sku {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.edg-clp-game-card__included-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(22, 163, 74, 0.94);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.edg-clp-game-card__included-tag--offline {
+  background: rgba(71, 85, 105, 0.92);
+}
+
+.edg-clp-game-card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.edg-clp-game-card__title {
+  font-size: 16.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--clp-navy);
+}
+
+.edg-clp-game-card__desc {
+  margin: 0 0 14px;
+  color: var(--clp-muted);
+  font-size: 13.5px;
+  flex: 1;
+}
+
+.edg-clp-game-card__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edg-clp-game-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.edg-clp-game-btn--trial {
+  background: var(--clp-primary);
+  color: #fff;
+}
+
+.edg-clp-game-btn--detail {
+  background: #f1f5f9;
+  color: var(--clp-navy);
+  border-color: var(--clp-line);
+}
+
+/* Architecture Section */
+.edg-arch-section {
+  background: #fff;
+  border-top: 1px solid var(--clp-line);
+  padding: 48px 0 96px;
+}
+
+.edg-arch-section h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.edg-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.edg-arch-card {
+  background: var(--clp-bg-soft);
+  border: 1px solid var(--clp-line);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.edg-arch-card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.edg-arch-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--clp-muted);
+}
+
+/* Sticky Bar */
+.edg-clp-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: rgba(15, 23, 42, 0.95);
+  color: #fff;
+  padding: 12px 0;
+  transform: translateY(100%);
+  transition: transform 0.22s ease;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.edg-clp-sticky-bar.is-visible {
+  transform: translateY(0);
+}
+
+.edg-clp-sticky-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.edg-clp-sticky-bar__inner span {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Modals */
+.edg-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.edg-modal.is-open {
+  display: flex;
+}
+
+.edg-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.edg-modal__dialog {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  max-width: 980px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  z-index: 1;
+}
+
+.edg-modal__dialog--detail {
+  max-width: 720px;
+}
+
+.edg-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--clp-line);
+  background: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.edg-modal__head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.edg-modal__head .edg-clp-eyebrow {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.edg-modal__head h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.edg-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.edg-plan-card {
+  border: 1px solid var(--clp-line);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edg-plan-card--featured {
+  border: 2px solid var(--clp-primary);
+  background: #fffaf5;
+}
+
+.edg-plan-card__badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--clp-accent);
+}
+
+.edg-plan-card__price {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--clp-navy);
+}
+
+.edg-plan-card__orig {
+  font-size: 13px;
+  color: var(--clp-muted);
+  text-decoration: line-through;
+}
+
+.edg-plan-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 12px;
+  font-size: 13.5px;
+  display: grid;
+  gap: 6px;
+  flex: 1;
+}
+
+.edg-detail-meta {
+  display: grid;
+  gap: 10px;
+  background: var(--clp-bg-soft);
+  border: 1px solid var(--clp-line);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 16px 0;
+  font-size: 13.5px;
+}
+
+.edg-detail-meta code {
+  background: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+/* Toast */
+.edg-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 80;
+  background: var(--clp-navy);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.edg-toast.is-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .edg-clp-hero__grid,
+  .edg-clp-games-grid,
+  .edg-plans-grid,
+  .edg-arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .edg-clp-hero__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .edg-nav a {
+    display: none;
+  }
+  .edg-clp-hero h1 {
+    font-size: 28px;
+  }
+  .edg-clp-toolbar {
+    grid-template-columns: 1fr;
+  }
+  .edg-clp-filters {
+    flex-direction: column;
+  }
+  .edg-clp-games-grid,
+  .edg-plans-grid,
+  .edg-arch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="edg-combo-lp">
+    <!-- Topbar -->
+    <div class="edg-topbar">
+      <div class="edg-clp-wrap edg-topbar__inner">
+        <span>🎮 Kho 26 trò chơi lớp học tương tác — Web HTML5 &amp; Offline</span>
+        <span class="edg-topbar__badge">Standalone Rebuild</span>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="edg-header">
+      <div class="edg-clp-wrap edg-header__inner">
+        <a href="#" class="edg-brand">
+          <span class="edg-brand__mark">🎮</span>
+          <span class="edg-brand__text">EduGame <strong>Studio</strong></span>
+        </a>
+        <nav class="edg-nav" aria-label="Điều hướng chính">
+          <a href="#kho-game">Kho 26 Game</a>
+          <a href="#kien-truc">Kiến trúc kỹ thuật</a>
+          <button type="button" class="edg-nav__cta" data-open-combo-pricing>Bảng giá Combo</button>
+          <button type="button" class="edg-cart-btn" id="edg-cart-btn" aria-label="Giỏ hàng">
+            🛒 <span id="edg-cart-count">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="edg-clp-hero" id="edg-clp-hero">
+      <div class="edg-clp-wrap">
+        <div class="edg-clp-breadcrumb">
+          <a href="#">Trang chủ</a> / <a href="#kho-game">Trò chơi</a> / <span>Combo Game Học Tập</span>
+        </div>
+        <div class="edg-clp-hero__grid">
+          <div class="edg-clp-hero__content">
+            <span class="edg-clp-eyebrow">⭐ Gói chủ lực phổ biến nhất</span>
+            <h1>Combo Game Học Tập</h1>
+            <p class="edg-clp-hero__lead">
+              Mở khóa đồng loạt <strong>26 trò chơi</strong> tương tác lớp học (23 game Web HTML5 chơi ngay trên trình duyệt + 3 bộ Offline PowerPoint) cùng toàn bộ game mới cập nhật.
+            </p>
+            <div class="edg-clp-hero__actions">
+              <button type="button" class="edg-clp-btn edg-clp-btn--primary edg-clp-btn--lg" data-open-combo-pricing>
+                ⚡ Xem Bảng Giá &amp; Đăng Ký
+              </button>
+              <a href="#kho-game" class="edg-clp-btn edg-clp-btn--ghost edg-clp-btn--lg">
+                🔍 Khám phá 26 Game
+              </a>
+            </div>
+            <ul class="edg-clp-hero__stats">
+              <li><strong>26</strong> Trò chơi</li>
+              <li><strong>23</strong> Web HTML5</li>
+              <li><strong>3</strong> Bộ Offline</li>
+              <li><strong>33K/tháng</strong> Từ gói 1 năm</li>
+            </ul>
+          </div>
+          <div class="edg-clp-hero__panel">
+            <h3>Tóm tắt gói Combo</h3>
+            <ul class="edg-clp-checklist">
+              <li>✓ Chơi trực tuyến trên mọi thiết bị (PC, Laptop, Bảng tương tác)</li>
+              <li>✓ Tải gói ZIP chạy Offline không cần Internet</li>
+              <li>✓ Tùy chỉnh câu hỏi, danh sách học sinh &amp; lưu cục bộ</li>
+              <li>✓ Hỗ trợ công thức Toán/Khoa học (MathJax) &amp; Canvas 60fps</li>
+            </ul>
+            <button type="button" class="edg-clp-btn edg-clp-btn--primary edg-clp-btn--block" data-open-combo-pricing>
+              Chọn kỳ hạn (3T / 6T / 1 Năm)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <main class="edg-clp-catalog" id="kho-game">
+      <div class="edg-clp-wrap">
+        <div class="edg-clp-section-head">
+          <div>
+            <h2>🎮 26 Trò Chơi Trong Combo Game Học Tập</h2>
+            <p class="edg-clp-section-sub">Tìm kiếm, lọc theo thẻ hoạt động hoặc loại nền tảng, xem thông số kỹ thuật và mở bản chơi thử.</p>
+          </div>
+          <span class="edg-clp-count-badge" id="edg-combo-search-count">26 game</span>
+        </div>
+
+        <!-- Filter Toolbar -->
+        <div class="edg-clp-toolbar">
+          <div class="edg-clp-search-box">
+            <input
+              type="search"
+              id="edg-combo-game-search"
+              placeholder="Tìm tên game, mã SKU (vd: G27, Đua vịt, Vòng quay)..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="edg-clp-filters">
+            <select id="edg-combo-tag-select" aria-label="Lọc theo thẻ">
+              <option value="">🏷️ Tất cả thẻ sản phẩm</option>
+              <option value="goi-ten">Gọi tên (4)</option>
+              <option value="khao-bai">Khảo Bài (2)</option>
+              <option value="tra-bai">Trả Bài (2)</option>
+            </select>
+            <select id="edg-combo-type-select" aria-label="Lọc theo nền tảng">
+              <option value="">💻 Tất cả nền tảng</option>
+              <option value="web_html5">Web HTML5 (23)</option>
+              <option value="offline_pack">Offline Pack (3)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="edg-clp-tag-pills" id="edg-combo-tag-pills">
+          <button type="button" class="edg-clp-tag-pill is-active" data-tag="">Tất cả (26)</button>
+          <button type="button" class="edg-clp-tag-pill" data-tag="goi-ten">Gọi tên (4)</button>
+          <button type="button" class="edg-clp-tag-pill" data-tag="khao-bai">Khảo Bài (2)</button>
+          <button type="button" class="edg-clp-tag-pill" data-tag="tra-bai">Trả Bài (2)</button>
+        </div>
+
+        <!-- Games Grid -->
+        <div class="edg-clp-games-grid" id="edg-combo-games-grid"></div>
+      </div>
+    </main>
+
+    <!-- Architecture Summary Section -->
+    <section class="edg-arch-section" id="kien-truc">
+      <div class="edg-clp-wrap">
+        <h2>🧩 Kiến Trúc Kỹ Thuật Đã Dịch Ngược</h2>
+        <div class="edg-arch-grid">
+          <div class="edg-arch-card">
+            <h3>1. Nền tảng &amp; Lưu trữ</h3>
+            <p>23/26 trò chơi là ứng dụng Web HTML5 độc lập, sử dụng <code>edg-storage.js</code> với namespace <code>localStorage</code> riêng biệt cho từng game (vd: <code>edg_dtln_demo</code>, <code>edg_tphd_demo</code>).</p>
+          </div>
+          <div class="edg-arch-card">
+            <h3>2. Engine Đồ họa &amp; UI</h3>
+            <p>Các game hành động/vòng quay dùng HTML5 <code>&lt;canvas&gt;</code> &amp; <code>CreateJS</code> (Đua vịt, Vòng quay, Tuần lộc, LuLu). Các game trắc nghiệm dùng DOM + Bootstrap 5 + <code>MathJax</code>.</p>
+          </div>
+          <div class="edg-arch-card">
+            <h3>3. Hệ thống Gói &amp; Thanh toán</h3>
+            <p>Landing page sử dụng biến thể sản phẩm duy nhất với 3 kỳ hạn (3 tháng, 6 tháng, 1 năm) đồng bộ qua modal chọn gói và giỏ hàng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Bar -->
+    <div class="edg-clp-sticky-bar" id="edg-clp-sticky-bar">
+      <div class="edg-clp-wrap edg-clp-sticky-bar__inner">
+        <div>
+          <strong>Combo 26 Game Học Tập</strong>
+          <span>Từ 33.250đ/tháng · Mở khóa toàn bộ 26 game</span>
+        </div>
+        <button type="button" class="edg-clp-btn edg-clp-btn--primary" data-open-combo-pricing>
+          ⚡ Chọn Gói Ngay
+        </button>
+      </div>
+    </div>
+
+    <!-- Pricing Modal -->
+    <div class="edg-modal" id="edg-combo-pricing-modal" aria-hidden="true" role="dialog" aria-labelledby="edg-clp-modal-title">
+      <div class="edg-modal__backdrop" data-close-combo-pricing></div>
+      <div class="edg-modal__dialog">
+        <button type="button" class="edg-modal__close" data-close-combo-pricing aria-label="Đóng">×</button>
+        <div class="edg-modal__head">
+          <span class="edg-clp-eyebrow">⭐ GÓI CHỦ LỰC PHỔ BIẾN NHẤT</span>
+          <h2 id="edg-clp-modal-title">Chọn Kỳ Hạn — Combo Game Học Tập</h2>
+          <p>Mở khóa đồng loạt <strong>26 trò chơi</strong> trong gói + tự động nhận miễn phí game mới cập nhật.</p>
+        </div>
+        <div class="edg-plans-grid" id="edg-plans-grid"></div>
+      </div>
+    </div>
+
+    <!-- Game Technical Detail Modal -->
+    <div class="edg-modal" id="edg-game-detail-modal" aria-hidden="true" role="dialog" aria-labelledby="edg-detail-title">
+      <div class="edg-modal__backdrop" data-close-game-detail></div>
+      <div class="edg-modal__dialog edg-modal__dialog--detail">
+        <button type="button" class="edg-modal__close" data-close-game-detail aria-label="Đóng">×</button>
+        <div id="edg-game-detail-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="edg-toast" id="edg-toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+(function () {
+// Auto-generated from reverse-engineered trochoilophoc.com capture
+const GAMES = [
+  {
+    "index": 1,
+    "sku": "G27",
+    "title": "🦌 Đường Đua Tuần Lộc Bắc Cực",
+    "shortDesc": "Biến mỗi lượt gọi tên đầu giờ và kiểm tra bài cũ thành đại hội đua tuần lộc Bắc Cực 2.5D 60 FPS cười vang cả lớp! Cả lớp cưỡi tuần lộc vượt 5 chướng ngại vật tuyết, 2 cú lật kèo quay cận cảnh ngẫu nhiên mỗi lượt (trong 5 kịch bản hài hước) để tìm Nhà Vô Địch cắt băng đích #1 lên bảng trả bài — hỗ trợ trọn vẹn 6 dạng câu hỏi MathJax và chạy Offline 100%.",
+    "summary": "Biến mỗi lượt gọi tên đầu giờ và kiểm tra bài cũ thành đại hội đua tuần lộc Bắc Cực 2.5D 60 FPS cười vang cả lớp! Cả lớp cưỡi tuần lộc vượt 5 chướng ngại vật tuyết, 2 cú lật kèo quay cận cảnh ngẫu nhiên mỗi lượt (trong 5 kịch bản hài hước) để tìm Nhà Vô Địch cắt băng đích #1 lên bảng trả bài — hỗ tr",
+    "tags": [
+      "goi-ten",
+      "khao-bai",
+      "tra-bai"
+    ],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/12/dtln_1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/duong-dua-tuan-loc-bac-cuc/",
+    "trialUrl": "https://trochoilophoc.com/play_dtln",
+    "storageKey": "edg_dtln_demo",
+    "pluginPath": "dtln/dtln1/assets/storage-context/edg-storage.js",
+    "hasCanvas": true,
+    "hasSvg": true,
+    "scripts": [
+      "dtln/dtln1/assets/storage-context/edg-storage.js",
+      "dtln/dtln1/assets/font-settings/edg-font-settings.js",
+      "dtln/dtln1/assets/font-settings/edg-font-settings-init.js",
+      "dtln/dtln1/assets/js/audio-data.js",
+      "dtln/dtln1/assets/js/preload.min.js",
+      "dtln/dtln1/assets/js/script.min.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "dtln/dtln1/assets/css/style.css",
+      "dtln/dtln1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 2,
+    "sku": "G26",
+    "title": "⏱️ Đồng Hồ Đếm Ngược Lớp Học",
+    "shortDesc": "Công cụ bấm giờ &amp; khuấy động tiết học miễn phí 100% dành cho Giáo viên! Tích hợp 14 chủ đề trực quan sinh động (Số lật 3D, Bom hẹn giờ, Tên lửa, Trứng Rồng, Bình Phép Thuật...), hỗ trợ Ghim Đồng Hồ Nổi Mini đè lên PowerPoint/Canva, tải nhạc nền MP3/WAV lưu vĩnh viễn trên trình duyệt và chạy Offline không cần Internet.",
+    "summary": "Công cụ bấm giờ &amp; khuấy động tiết học miễn phí 100% dành cho Giáo viên! Tích hợp 14 chủ đề trực quan sinh động (Số lật 3D, Bom hẹn giờ, Tên lửa, Trứng Rồng, Bình Phép Thuật&#8230;), hỗ trợ Ghim Đồng Hồ Nổi Mini đè lên PowerPoint/Canva, tải nhạc nền MP3/WAV lưu vĩnh viễn trên trình duyệt và chạy ",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/12/dong-ho-dem-nguoc-lop-hoc-g26-800x450.png",
+    "detailUrl": "https://trochoilophoc.com/san-pham/dong-ho-dem-nguoc-lop-hoc/",
+    "trialUrl": "https://trochoilophoc.com/play_dhdn",
+    "storageKey": null,
+    "pluginPath": "dhdn/dhdn1/assets/css/style.css",
+    "hasCanvas": true,
+    "hasSvg": true,
+    "scripts": [
+      "dhdn/dhdn1/assets/font-settings/edg-font-settings.js",
+      "dhdn/dhdn1/assets/font-settings/edg-font-settings-init.js",
+      "dhdn/dhdn1/assets/js/script.min.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "dhdn/dhdn1/assets/css/style.css",
+      "dhdn/dhdn1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 3,
+    "sku": "GOFF3",
+    "title": "Giơ tay chọn đáp án",
+    "shortDesc": "Giơ tay chọn đáp án - Vũ điệu tri thức bản tiểu hoc – Game offline HTML, tải về dùng ngay",
+    "summary": "Giơ tay chọn đáp án &#8211; Vũ điệu tri thức bản tiểu hoc – Game offline HTML, tải về dùng ngay",
+    "tags": [],
+    "type": "offline_pack",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/11/Screen-Shot-2026-11-23-at-11.28.49-800x450.png",
+    "detailUrl": "https://trochoilophoc.com/san-pham/gio-tay-chon-dap-an/",
+    "trialUrl": null,
+    "storageKey": null,
+    "pluginPath": null,
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [],
+    "styles": []
+  },
+  {
+    "index": 4,
+    "sku": "G24",
+    "title": "🙈 Bịt Mắt Bắt Dê!",
+    "shortDesc": "Biến mỗi lượt gọi tên đầu giờ và kiểm tra bài cũ thành trò chơi dân gian sân trường 2D 60 FPS cười vang cả lớp! Bác bảo vệ đeo khăn đỏ bịt mắt đi tìm \"Dê\" với 4 kịch bản lật kèo bất ngờ, kết hợp 6 dạng câu hỏi trả bài và chạy Offline 100%.",
+    "summary": "Biến mỗi lượt gọi tên đầu giờ và kiểm tra bài cũ thành trò chơi dân gian sân trường 2D 60 FPS cười vang cả lớp! Bác bảo vệ đeo khăn đỏ bịt mắt đi tìm &#8220;Dê&#8221; với 4 kịch bản lật kèo bất ngờ, kết hợp 6 dạng câu hỏi trả bài và chạy Offline 100%.",
+    "tags": [
+      "goi-ten",
+      "tra-bai"
+    ],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/11/bmbd_1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/bit-mat-bat-de/",
+    "trialUrl": "https://trochoilophoc.com/play_bmbd",
+    "storageKey": "edg_bmbd_demo",
+    "pluginPath": "bmbd/bmbd1/assets/storage-context/edg-storage.js",
+    "hasCanvas": true,
+    "hasSvg": true,
+    "scripts": [
+      "bmbd/bmbd1/assets/storage-context/edg-storage.js",
+      "bmbd/bmbd1/assets/font-settings/edg-font-settings.js",
+      "bmbd/bmbd1/assets/font-settings/edg-font-settings-init.js",
+      "bmbd/bmbd1/assets/js/audio-data.js",
+      "bmbd/bmbd1/assets/js/preload.min.js",
+      "bmbd/bmbd1/assets/js/script.min.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "bmbd/bmbd1/assets/css/style.css",
+      "bmbd/bmbd1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 5,
+    "sku": "G23",
+    "title": "🐶 LuLu Ơi Đừng Dậy!",
+    "shortDesc": "Biến mỗi lượt gọi tên đầu giờ và kiểm tra bài cũ thành bộ phim hoạt hình 2D 60 FPS cười nghiêng ngả! Cả lớp rón rén đi qua chú chó LuLu đang ngủ trưa trước cổng trường.",
+    "summary": "Biến mỗi lượt gọi tên đầu giờ và kiểm tra bài cũ thành bộ phim hoạt hình 2D 60 FPS cười nghiêng ngả! Cả lớp rón rén đi qua chú chó LuLu đang ngủ trưa trước cổng trường.",
+    "tags": [
+      "goi-ten",
+      "khao-bai"
+    ],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/11/lodd_1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/lulu-oi-dung-day/",
+    "trialUrl": "https://trochoilophoc.com/play_lodd",
+    "storageKey": "edg_lodd_demo",
+    "pluginPath": "lodd/lodd1/assets/storage-context/edg-storage.js",
+    "hasCanvas": true,
+    "hasSvg": true,
+    "scripts": [
+      "lodd/lodd1/assets/storage-context/edg-storage.js",
+      "lodd/lodd1/assets/font-settings/edg-font-settings.js",
+      "lodd/lodd1/assets/font-settings/edg-font-settings-init.js",
+      "lodd/lodd1/assets/js/preload.min.js",
+      "lodd/lodd1/assets/js/script.min.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "lodd/lodd1/assets/css/style.css",
+      "lodd/lodd1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 6,
+    "sku": "G22",
+    "title": "💃Vũ Điệu Tri Thức",
+    "shortDesc": "Vũ Điệu Tri Thức biến câu hỏi trắc nghiệm thành hoạt động tạo dáng qua camera. Học sinh chọn A/B/C/D bằng một trong 16 động tác nửa thân trên.",
+    "summary": "Vũ Điệu Tri Thức biến câu hỏi trắc nghiệm thành hoạt động tạo dáng qua camera. Học sinh chọn A/B/C/D bằng một trong 16 động tác nửa thân trên.",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/11/vdtt_1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/vu-dieu-tri-thuc/",
+    "trialUrl": "https://trochoilophoc.com/play_vdt",
+    "storageKey": null,
+    "pluginPath": "vdt/vdt1/assets/js/theme-init.js",
+    "hasCanvas": true,
+    "hasSvg": false,
+    "scripts": [
+      "vdt/vdt1/assets/js/theme-init.js",
+      "vdt/vdt1/assets/font-settings/edg-font-settings.js",
+      "vdt/vdt1/assets/font-settings/edg-font-settings-init.js",
+      "vdt/vdt1/assets/js/math-config.js",
+      "vdt/vdt1/assets/vendor/mathjax/mathjax.js",
+      "vdt/vdt1/assets/js/gesture-engine.js",
+      "vdt/vdt1/assets/js/game-core.js",
+      "vdt/vdt1/assets/js/camera.js",
+      "vdt/vdt1/assets/vendor/lottie/lottie.min.js",
+      "vdt/vdt1/assets/js/feedback.js",
+      "vdt/vdt1/assets/js/script.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "vdt/vdt1/assets/css/style.css",
+      "vdt/vdt1/assets/css/theme-vivid.css",
+      "vdt/vdt1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 7,
+    "sku": "GOFF2",
+    "title": "🌈 BÉ VUI HỌC – COMBO 10 GAME MẦM NON",
+    "shortDesc": "Bộ 10 trò chơi dành cho bé 3–6 tuổi, giúp bé làm quen với màu sắc, con số, chữ cái, hình học và thế giới xung quanh qua hình ảnh dễ thương, âm thanh sinh động.",
+    "summary": "Bộ 10 trò chơi dành cho bé 3–6 tuổi , giúp bé làm quen với màu sắc, con số, chữ cái, hình học và thế giới xung quanh qua hình ảnh dễ thương, âm thanh sinh động.",
+    "tags": [],
+    "type": "offline_pack",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/11/Be-Vui-Hoc_-Combo-10-Game-Mam-Non-800x450.png",
+    "detailUrl": "https://trochoilophoc.com/san-pham/be-vui-hoc-combo-10-game-mam-non/",
+    "trialUrl": null,
+    "storageKey": null,
+    "pluginPath": null,
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [],
+    "styles": []
+  },
+  {
+    "index": 8,
+    "sku": "GOFF1",
+    "title": "🎉 LỚP VUI – COMBO 10 GAME TIỂU HỌC",
+    "shortDesc": "Soạn một lần, chơi cả mười – tiết học thêm vui, thầy cô đỡ tốn công chuẩn bị!",
+    "summary": "Soạn một lần, chơi cả mười – tiết học thêm vui, thầy cô đỡ tốn công chuẩn bị!",
+    "tags": [],
+    "type": "offline_pack",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/11/666158da-0792-42ce-b75a-07a302d9c8f7-800x450.png",
+    "detailUrl": "https://trochoilophoc.com/san-pham/lop-vui-combo-10-game-tieu-hoc/",
+    "trialUrl": null,
+    "storageKey": null,
+    "pluginPath": null,
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [],
+    "styles": []
+  },
+  {
+    "index": 9,
+    "sku": "G21",
+    "title": "🧩 Ghép Chữ Thành Câu",
+    "shortDesc": "Giải pháp số hóa giúp giáo viên làm chủ không khí lớp học, gọi tên học sinh 100% công bằng, giải tỏa áp lực trả lời câu hỏi và biến tiết học thành một ngày hội tranh tài nhận Sao Thưởng ⭐!",
+    "summary": "Giải pháp số hóa giúp giáo viên làm chủ không khí lớp học, gọi tên học sinh 100% công bằng, giải tỏa áp lực trả lời câu hỏi và biến tiết học thành một ngày hội tranh tài nhận Sao Thưởng ⭐!",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/10/gctc_1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/ghep-chu-thanh-cau/",
+    "trialUrl": "https://trochoilophoc.com/play_gctc",
+    "storageKey": "edg_gctc_demo_478dd941884832d73ca5cee6",
+    "pluginPath": "gctc/gctc1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [
+      "gctc/gctc1/assets/storage-context/edg-storage.js",
+      "gctc/gctc1/assets/js/jquery-3.7.1.min.js",
+      "gctc/gctc1/assets/js/confetti.browser.min.js",
+      "gctc/gctc1/assets/js/script.js",
+      "gctc/gctc1/assets/font-settings/edg-font-settings.js",
+      "gctc/gctc1/assets/font-settings/edg-font-settings-init.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "gctc/gctc1/assets/css/style.css",
+      "gctc/gctc1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 10,
+    "sku": "G18",
+    "title": "🪐 Bóng Xoay Hình Ảnh",
+    "shortDesc": "Giải pháp số hóa giúp giáo viên làm chủ không khí lớp học, gọi tên học sinh 100% công bằng, giải tỏa áp lực trả lời câu hỏi và biến tiết học thành một ngày hội tranh tài nhận Sao Thưởng ⭐!",
+    "summary": "Giải pháp số hóa giúp giáo viên làm chủ không khí lớp học, gọi tên học sinh 100% công bằng, giải tỏa áp lực trả lời câu hỏi và biến tiết học thành một ngày hội tranh tài nhận Sao Thưởng ⭐!",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/08/bbgtha_1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/bong-xoay-hinh-anh/",
+    "trialUrl": "https://trochoilophoc.com/play_gtmm",
+    "storageKey": "edg_gtmm_demo",
+    "pluginPath": "gtmm/gtmm1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [
+      "gtmm/gtmm1/assets/storage-context/edg-storage.js",
+      "gtmm/gtmm1/assets/mathjax/mathjax.js",
+      "gtmm/gtmm1/assets/font-settings/edg-font-settings.js",
+      "gtmm/gtmm1/assets/font-settings/edg-font-settings-init.js",
+      "gtmm/gtmm1/assets/js/jquery-3.7.1.min.js",
+      "gtmm/gtmm1/assets/js/bootstrap5.js",
+      "gtmm/gtmm1/assets/js/intro-flow.js",
+      "gtmm/gtmm1/assets/js/confetti.browser.min.js",
+      "gtmm/gtmm1/assets/js/html2canvas.min.js",
+      "gtmm/gtmm1/assets/js/lottie.min.js",
+      "gtmm/gtmm1/assets/js/ef.js",
+      "gtmm/gtmm1/assets/js/script.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "gtmm/gtmm1/assets/css/bootstrap.min.css",
+      "gtmm/gtmm1/assets/css/fontawesome.min.css",
+      "gtmm/gtmm1/assets/css/style.css",
+      "gtmm/gtmm1/assets/css/skin.css",
+      "gtmm/gtmm1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 11,
+    "sku": "G17",
+    "title": "🦖 Gọi Tên May Mắn (3-in-1)",
+    "shortDesc": "Giúp giờ học trở nên sôi nổi, vui tươi hơn bao giờ hết với bộ trò chơi gọi tên học sinh ngẫu nhiên phong cách Kawaii cực kỳ dễ thương dành riêng cho các thầy cô!",
+    "summary": "Giúp giờ học trở nên sôi nổi, vui tươi hơn bao giờ hết với bộ trò chơi gọi tên học sinh ngẫu nhiên phong cách Kawaii cực kỳ dễ thương dành riêng cho các thầy cô!",
+    "tags": [
+      "goi-ten"
+    ],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/07/gtmm1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/goi-ten-may-man/",
+    "trialUrl": "https://trochoilophoc.com/play_luckycall",
+    "storageKey": null,
+    "pluginPath": "luckycall/luckycall3/assets/css/bootstrap.min.css",
+    "hasCanvas": true,
+    "hasSvg": false,
+    "scripts": [
+      "luckycall/luckycall3/assets/font-settings/edg-font-settings.js",
+      "luckycall/luckycall3/assets/font-settings/edg-font-settings-init.js",
+      "luckycall/luckycall3/assets/js/jquery-3.7.1.min.js",
+      "luckycall/luckycall3/assets/js/bootstrap5.js",
+      "luckycall/luckycall3/assets/js/lottie.min.js",
+      "luckycall/luckycall3/assets/js/ef.js",
+      "luckycall/luckycall3/assets/js/intro-flow.js",
+      "luckycall/luckycall3/assets/js/script.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "luckycall/luckycall3/assets/css/bootstrap.min.css",
+      "luckycall/luckycall3/assets/css/fontawesome.min.css",
+      "luckycall/luckycall3/assets/css/style.css",
+      "luckycall/luckycall3/assets/css/skin.css",
+      "luckycall/luckycall3/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 12,
+    "sku": "G16",
+    "title": "🎁 Hộp Quà Bí Ẩn",
+    "shortDesc": "Hộp Quà Bí Ẩn là trò chơi giáo dục 2 vòng hấp dẫn,&nbsp;kết hợp yếu tố bất ngờ&nbsp;(mở hộp quà ngẫu nhiên)&nbsp;với hệ thống câu hỏi đa dạng.&nbsp;Trò chơi phù hợp cho mọi môn học,&nbsp;mọi cấp lớp.",
+    "summary": "Hộp Quà Bí Ẩn là trò chơi giáo dục 2 vòng hấp dẫn, kết hợp yếu tố bất ngờ (mở hộp quà ngẫu nhiên) với hệ thống câu hỏi đa dạng. Trò chơi phù hợp cho mọi môn học, mọi cấp lớp.",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/07/hqba1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/hop-qua-bi-an/",
+    "trialUrl": "https://trochoilophoc.com/play_hqba",
+    "storageKey": "edg_hqba_demo",
+    "pluginPath": "hqba/hqba1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [
+      "hqba/hqba1/assets/storage-context/edg-storage.js",
+      "hqba/hqba1/assets/mathjax/mathjax.js",
+      "hqba/hqba1/assets/font-settings/edg-font-settings.js",
+      "hqba/hqba1/assets/font-settings/edg-font-settings-init.js",
+      "hqba/hqba1/assets/js/jquery-3.7.1.min.js",
+      "hqba/hqba1/assets/js/bootstrap5.js",
+      "hqba/hqba1/assets/js/confetti.browser.min.js",
+      "hqba/hqba1/assets/js/intro-flow.js",
+      "hqba/hqba1/assets/js/script.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "hqba/hqba1/assets/css/bootstrap.min.css",
+      "hqba/hqba1/assets/css/fontawesome.min.css",
+      "hqba/hqba1/assets/css/style.css",
+      "hqba/hqba1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 13,
+    "sku": "G15",
+    "title": "🌌 Vượt ải ngân hà",
+    "shortDesc": "Biến những giờ học ôn tập khô khan thành một trò chơi bắn súng cực kỳ cuốn hút. Học sinh phản xạ nhanh để khai hỏa pháo Laser tiêu diệt hạm đội UFO đang xâm chiếm Trái Đất!",
+    "summary": "Biến những giờ học ôn tập khô khan thành một trò chơi bắn súng cực kỳ cuốn hút. Học sinh phản xạ nhanh để khai hỏa pháo Laser tiêu diệt hạm đội UFO đang xâm chiếm Trái Đất!",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/07/vanh1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/vuot-ai-ngan-ha/",
+    "trialUrl": "https://trochoilophoc.com/play_vanh",
+    "storageKey": null,
+    "pluginPath": "vanh/vanh1/assets/css/fontawesome.min.css",
+    "hasCanvas": false,
+    "hasSvg": true,
+    "scripts": [
+      "vanh/vanh1/assets/mathjax/mathjax.js",
+      "vanh/vanh1/assets/js/jquery-3.7.1.min.js",
+      "vanh/vanh1/assets/js/bootstrap5.js",
+      "vanh/vanh1/assets/js/toan/toan.js",
+      "vanh/vanh1/assets/font-settings/edg-font-settings.js",
+      "vanh/vanh1/assets/font-settings/edg-font-settings-init.js",
+      "vanh/vanh1/assets/js/canvas-confetti.js",
+      "vanh/vanh1/assets/js/script.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "vanh/vanh1/assets/css/fontawesome.min.css",
+      "vanh/vanh1/assets/css/bootstrap.min.css",
+      "vanh/vanh1/assets/css/style.css",
+      "vanh/vanh1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 14,
+    "sku": "G14",
+    "title": "💪 Kéo Co Kiến Thức",
+    "shortDesc": "Kéo co kiến thức là trò chơi tương tác giáo dục cực thú vị. Hai đội thi đấu trả lời câu hỏi để giành quyền kéo dây, rèn luyện tư duy và phản xạ!",
+    "summary": "Kéo co kiến thức là trò chơi tương tác giáo dục cực thú vị. Hai đội thi đấu trả lời câu hỏi để giành quyền kéo dây, rèn luyện tư duy và phản xạ!",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/06/keoco1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/keo-co-kien-thuc/",
+    "trialUrl": "https://trochoilophoc.com/play_keoco",
+    "storageKey": "edg_keoco_demo",
+    "pluginPath": "keoco/keoco1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [
+      "keoco/keoco1/assets/storage-context/edg-storage.js",
+      "keoco/keoco1/assets/font-settings/edg-font-settings.js",
+      "keoco/keoco1/assets/font-settings/edg-font-settings-init.js",
+      "keoco/keoco1/assets/js/jquery-3.7.1.min.js",
+      "keoco/keoco1/assets/js/bootstrap5.js",
+      "keoco/keoco1/assets/js/confetti.browser.min.js",
+      "keoco/keoco1/assets/mathjax/mathjax.js",
+      "keoco/keoco1/assets/js/script.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "keoco/keoco1/assets/css/bootstrap.min.css",
+      "keoco/keoco1/assets/css/fontawesome.min.css",
+      "keoco/keoco1/assets/font/quicksand.css",
+      "keoco/keoco1/assets/css/style.css",
+      "keoco/keoco1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 15,
+    "sku": "G13",
+    "title": "➗ Đại dương toán học",
+    "shortDesc": "Khám phá Đại dương toán học! Game ôn luyện với hệ thống câu hỏi tự động không trùng lặp. Giải toán siêu vui, tích lũy ngôi sao và đổi quà mỗi ngày!",
+    "summary": "Khám phá Đại dương toán học! Game ôn luyện với hệ thống câu hỏi tự động không trùng lặp. Giải toán siêu vui, tích lũy ngôi sao và đổi quà mỗi ngày!",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/05/ddth1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/dai-duong-toan-hoc/",
+    "trialUrl": "https://trochoilophoc.com/play_ddth",
+    "storageKey": "edg_daiduongtoanhoc_demo_fce86682ec56f9bc6c99519f",
+    "pluginPath": "ddth/ddth1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [
+      "ddth/ddth1/assets/storage-context/edg-storage.js",
+      "ddth/ddth1/assets/mathjax/mathjax.js",
+      "ddth/ddth1/assets/js/jquery-3.7.1.min.js",
+      "ddth/ddth1/assets/js/bootstrap5.js",
+      "ddth/ddth1/assets/js/canvas-confetti.js",
+      "ddth/ddth1/assets/js/script.js",
+      "ddth/ddth1/assets/js/toan/toan.js",
+      "ddth/ddth1/assets/font-settings/edg-font-settings.js",
+      "ddth/ddth1/assets/font-settings/edg-font-settings-init.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "ddth/ddth1/assets/css/fontawesome.min.css",
+      "ddth/ddth1/assets/css/style.css",
+      "ddth/ddth1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 16,
+    "sku": "G12",
+    "title": "🪆Lật đật thông thái",
+    "shortDesc": "Biến lớp học thành sân chơi sôi động! Với Lật đật thông thái, học sinh chỉ việc nghiêng đầu chốt đáp án mà không cần dùng chuột. Vừa ôn bài, vừa xả stress!",
+    "summary": "Biến lớp học thành sân chơi sôi động! Với Lật đật thông thái, học sinh chỉ việc nghiêng đầu chốt đáp án mà không cần dùng chuột. Vừa ôn bài, vừa xả stress!",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/05/ldtt1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/lat-dat-thong-thai/",
+    "trialUrl": "https://trochoilophoc.com/play_ldtt",
+    "storageKey": "edg_latdatthongthai_demo",
+    "pluginPath": "ldtt/ldtt1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [
+      "ldtt/ldtt1/assets/storage-context/edg-storage.js",
+      "ldtt/ldtt1/assets/mathjax/mathjax.js",
+      "ldtt/ldtt1/assets/js/bootstrap5.js",
+      "ldtt/ldtt1/assets/js/jquery-3.7.1.min.js",
+      "ldtt/ldtt1/assets/vision/vision_bundle.esm.js",
+      "ldtt/ldtt1/assets/js/lottie.min.js",
+      "ldtt/ldtt1/assets/js/ef.js",
+      "ldtt/ldtt1/assets/js/script.js",
+      "ldtt/ldtt1/assets/font-settings/edg-font-settings.js",
+      "ldtt/ldtt1/assets/font-settings/edg-font-settings-init.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "ldtt/ldtt1/assets/css/fontawesome.min.css",
+      "ldtt/ldtt1/assets/css/style.css",
+      "ldtt/ldtt1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 17,
+    "sku": "G10",
+    "title": "💰 Triệu Phú Học Đường",
+    "shortDesc": "“Triệu Phú Học Đường” là trò chơi học tập tương tác mô phỏng game show quen thuộc, giúp giáo viên tạo bài giảng sinh động, hấp dẫn.",
+    "summary": "“Triệu Phú Học Đường” là trò chơi học tập tương tác mô phỏng game show quen thuộc, giúp giáo viên tạo bài giảng sinh động, hấp dẫn.",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/05/image1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/trieu-phu-hoc-duong/",
+    "trialUrl": "https://trochoilophoc.com/play_tphd",
+    "storageKey": "edg_tphd_demo",
+    "pluginPath": "tphd/tphd1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": true,
+    "scripts": [
+      "tphd/tphd1/assets/storage-context/edg-storage.js",
+      "tphd/tphd1/assets/mathjax/mathjax.js",
+      "tphd/tphd1/assets/js/jquery-3.7.1.min.js",
+      "tphd/tphd1/assets/js/bootstrap5.js",
+      "tphd/tphd1/assets/js/script.js",
+      "tphd/tphd1/assets/font-settings/edg-font-settings.js",
+      "tphd/tphd1/assets/font-settings/edg-font-settings-init.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "tphd/tphd1/assets/css/style.css",
+      "tphd/tphd1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 18,
+    "sku": "G11",
+    "title": "🧠 Thử thách trí nhớ",
+    "shortDesc": "Tăng tập trung cho học sinh với Thử thách trí nhớ tại trochoilophoc.com. Công cụ warm-up hoàn hảo giúp tiết học thêm sôi nổi và hào hứng!",
+    "summary": "Tăng tập trung cho học sinh với Thử thách trí nhớ tại trochoilophoc.com. Công cụ warm-up hoàn hảo giúp tiết học thêm sôi nổi và hào hứng!",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/04/game4-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/thu-thach-tri-nho/",
+    "trialUrl": "https://trochoilophoc.com/play_tttn",
+    "storageKey": "edg_thuthachtrinho_demo",
+    "pluginPath": "tttn/tttn1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [
+      "tttn/tttn1/assets/storage-context/edg-storage.js",
+      "tttn/tttn1/js/jquery-3.7.0.min.js",
+      "tttn/tttn1/mathjax/mathjax.js",
+      "tttn/tttn1/assets/font-settings/edg-font-settings.js",
+      "tttn/tttn1/assets/font-settings/edg-font-settings-init.js",
+      "tttn/tttn1/js/bootstrap.bundle.min.js",
+      "tttn/tttn1/js/script.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "tttn/tttn1/font/quicksand.css",
+      "tttn/tttn1/font/bootstrap-icons.css",
+      "tttn/tttn1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 19,
+    "sku": "G9",
+    "title": "🧠 Đại Dương Tri Thức",
+    "shortDesc": "Khám phá Đại Dương Tri Thức - nơi mỗi sinh vật biển ẩn chứa một bí mật! Click để chọn ngẫu nhiên học sinh hoặc trả lời câu hỏi hóc búa. Biến giờ học thành chuyến phiêu lưu thú vị!",
+    "summary": "Khám phá Đại Dương Tri Thức &#8211; nơi mỗi sinh vật biển ẩn chứa một bí mật! Click để chọn ngẫu nhiên học sinh hoặc trả lời câu hỏi hóc búa. Biến giờ học thành chuyến phiêu lưu thú vị!",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/04/ddtt1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/dai-duong-tri-thuc/",
+    "trialUrl": "https://trochoilophoc.com/play_ddtt",
+    "storageKey": "edg_ddtt_demo",
+    "pluginPath": "ddtt/ddtt1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [
+      "ddtt/ddtt1/assets/storage-context/edg-storage.js",
+      "ddtt/ddtt1/assets/mathjax/mathjax.js",
+      "ddtt/ddtt1/assets/index.js",
+      "ddtt/ddtt1/assets/font-settings/edg-font-settings.js",
+      "ddtt/ddtt1/assets/font-settings/edg-font-settings-init.js",
+      "ddtt/ddtt1/assets/js/jquery-3.7.1.min.js",
+      "ddtt/ddtt1/assets/js/bootstrap5.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "ddtt/ddtt1/assets/css/bootstrap.min.css",
+      "ddtt/ddtt1/assets/css/fontawesome.min.css",
+      "ddtt/ddtt1/assets/css/style.css",
+      "ddtt/ddtt1/assets/css/skin.css",
+      "ddtt/ddtt1/assets/css/font-settings.css",
+      "ddtt/ddtt1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 20,
+    "sku": "G7",
+    "title": "🎡 Vòng quay lì xì",
+    "shortDesc": "Chào đón Xuân 2026, hãy cùng khuấy động không khí Tết với trò chơi Vòng Quay Lì Xì đầy kịch tính! Với giao diện đỏ thắm đậm chất cổ truyền, hiệu ứng hoa đào rơi thơ mộng và màn pháo hoa chúc mừng rực rỡ!!",
+    "summary": "Chào đón Xuân 2026, hãy cùng khuấy động không khí Tết với trò chơi Vòng Quay Lì Xì đầy kịch tính! Với giao diện đỏ thắm đậm chất cổ truyền, hiệu ứng hoa đào rơi thơ mộng và màn pháo hoa chúc mừng rực rỡ!!",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/04/game6-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/vong-quay-li-xi/",
+    "trialUrl": "https://trochoilophoc.com/play_vqlx",
+    "storageKey": null,
+    "pluginPath": "vqlx/vqlx/bootstrap.min.css",
+    "hasCanvas": true,
+    "hasSvg": false,
+    "scripts": [
+      "vqlx/vqlx/assets/font-settings/edg-font-settings.js",
+      "vqlx/vqlx/assets/font-settings/edg-font-settings-init.js",
+      "vqlx/vqlx/jquery-3.6.0.min.js",
+      "vqlx/vqlx/bootstrap.bundle.min.js",
+      "vqlx/vqlx/confetti.browser.min.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "vqlx/vqlx/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 21,
+    "sku": "G6",
+    "title": "🧠 Đường Đua Kiến Thức",
+    "shortDesc": "Game được yêu thích nhất, hỗ trợ trắc nghiệm – tự luận – đúng sai. Biến giờ học thành đường đua kịch tính, siêu cuốn học sinh. Giúp ôn bài hiệu quả và tạo không khí học mà chơi, chơi mà nhớ.",
+    "summary": "Game được yêu thích nhất, hỗ trợ trắc nghiệm – tự luận – đúng sai. Biến giờ học thành đường đua kịch tính, siêu cuốn học sinh. Giúp ôn bài hiệu quả và tạo không khí học mà chơi, chơi mà nhớ.",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/04/ddkt1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/duong-dua-kien-thuc/",
+    "trialUrl": "https://trochoilophoc.com/play_ddkt",
+    "storageKey": "edg_ddkt_demo_style1",
+    "pluginPath": "ddkt/ddkt1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [
+      "ddkt/ddkt1/assets/storage-context/edg-storage.js",
+      "ddkt/ddkt1/assets/mathjax/mathjax.js",
+      "ddkt/ddkt1/assets/js/jquery-3.7.1.min.js",
+      "ddkt/ddkt1/assets/js/createjs.min.js",
+      "ddkt/ddkt1/assets/js/ducks.js",
+      "ddkt/ddkt1/assets/js/lang.js",
+      "ddkt/ddkt1/assets/js/svg-env.js",
+      "ddkt/ddkt1/assets/js/script.js",
+      "ddkt/ddkt1/assets/font-settings/edg-font-settings.js",
+      "ddkt/ddkt1/assets/font-settings/edg-font-settings-init.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "ddkt/ddkt1/assets/css/style.css",
+      "ddkt/ddkt1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 22,
+    "sku": "G5",
+    "title": "🧠 Leo núi Olympia",
+    "shortDesc": "Đấu trường thi đua loại trực tiếp: ai trả lời sai sẽ dừng cuộc chơi. Người trả lời đúng được quyền chọn câu tiếp theo và tiếp tục chinh phục. Không khí hồi hộp, cạnh tranh nhưng cực kỳ hứng thú và tinh thần chiến thắng.",
+    "summary": "Đấu trường thi đua loại trực tiếp: ai trả lời sai sẽ dừng cuộc chơi. Người trả lời đúng được quyền chọn câu tiếp theo và tiếp tục chinh phục. Không khí hồi hộp, cạnh tranh nhưng cực kỳ hứng thú và tinh thần chiến thắng.",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/04/game3-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/leo-nui-olympia/",
+    "trialUrl": "https://trochoilophoc.com/play_lnolympia",
+    "storageKey": "edg_olympia_demo",
+    "pluginPath": "lnolympia/lnolympia1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": false,
+    "scripts": [
+      "lnolympia/lnolympia1/assets/storage-context/edg-storage.js",
+      "lnolympia/lnolympia1/mathjax/mathjax.js",
+      "lnolympia/lnolympia1/jquery-3.6.0.min.js",
+      "lnolympia/lnolympia1/confetti.browser.min.js",
+      "lnolympia/lnolympia1/assets/font-settings/edg-font-settings.js",
+      "lnolympia/lnolympia1/assets/font-settings/edg-font-settings-init.js",
+      "lnolympia/lnolympia1/script.js",
+      "lnolympia/lnolympia1/assets/js/bootstrap5.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "lnolympia/lnolympia1/style.css",
+      "lnolympia/lnolympia1/assets/css/style.css",
+      "lnolympia/lnolympia1/assets/css/skin.css",
+      "lnolympia/lnolympia1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 23,
+    "sku": "G4",
+    "title": "🎡 Đua vịt",
+    "shortDesc": "Cuộc đua vui nhộn để chọn ra học sinh may mắn hoàn toàn ngẫu nhiên. Mang lại tiếng cười, sự công bằng và không khí cực sôi động. Dùng để khởi động, chia nhóm hoặc tạo mini–game nhanh.",
+    "summary": "Cuộc đua vui nhộn để chọn ra học sinh may mắn hoàn toàn ngẫu nhiên. Mang lại tiếng cười, sự công bằng và không khí cực sôi động. Dùng để khởi động, chia nhóm hoặc tạo mini–game nhanh.",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/04/game1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/dua-vit/",
+    "trialUrl": "https://trochoilophoc.com/play_duavit",
+    "storageKey": null,
+    "pluginPath": "duavit/duavit/assets/css/bootstrap.min.css",
+    "hasCanvas": true,
+    "hasSvg": false,
+    "scripts": [
+      "duavit/duavit/js/WorkerTimers.js",
+      "duavit/duavit/js/createjs.js",
+      "duavit/duavit/js/jquery.min.js",
+      "duavit/duavit/js/jquery.blockUI.js",
+      "duavit/duavit/js/timerfix.js",
+      "duavit/duavit/js/prototypes.js",
+      "duavit/duavit/js/helpers.js",
+      "duavit/duavit/js/language.js",
+      "duavit/duavit/js/server.js",
+      "duavit/duavit/js/snippets.js",
+      "duavit/duavit/js/slider.js",
+      "duavit/duavit/js/cache.js",
+      "duavit/duavit/js/sound.js",
+      "duavit/duavit/js/settings.js",
+      "duavit/duavit/js/keyboard.js",
+      "duavit/duavit/js/timermenu.js",
+      "duavit/duavit/js/listwinners.js",
+      "duavit/duavit/js/userlogo.js",
+      "duavit/duavit/js/main.js",
+      "duavit/duavit/js/index.js",
+      "duavit/duavit/components/sdk/anwidget.js",
+      "duavit/duavit/components/ui/src/textinput.js",
+      "duavit/duavit/components/ui/src/textarea.js",
+      "duavit/duavit/components/ui/src/div.js",
+      "duavit/duavit/components/ui/src/combobox.js",
+      "duavit/duavit/assets/font-settings/edg-font-settings.js",
+      "duavit/duavit/assets/font-settings/edg-font-settings-init.js",
+      "duavit/duavit/assets/js/bootstrap5.js",
+      "duavit/duavit/assets/js/intro-flow.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "duavit/duavit/assets/css/bootstrap.min.css",
+      "duavit/duavit/assets/css/fontawesome.min.css",
+      "duavit/duavit/assets/css/style.css",
+      "duavit/duavit/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 24,
+    "sku": "G3",
+    "title": "🎯 Vòng quay Tri Thức",
+    "shortDesc": "Chọn học sinh và hiển thị câu hỏi trong một thao tác duy nhất. Hỗ trợ trắc nghiệm – tự luận – đúng sai đầy đủ và dễ dùng. Tối ưu giờ dạy, tăng tương tác và khiến học sinh mê tít.",
+    "summary": "Chọn học sinh và hiển thị câu hỏi trong một thao tác duy nhất. Hỗ trợ trắc nghiệm – tự luận – đúng sai đầy đủ và dễ dùng. Tối ưu giờ dạy, tăng tương tác và khiến học sinh mê tít.",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/04/vqtt1-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/vong-quay-tri-thuc/",
+    "trialUrl": "https://trochoilophoc.com/play_vqvtn",
+    "storageKey": "edg_vongquayvatracnghiem_demo",
+    "pluginPath": "vqvtn/vqvtn2/assets/storage-context/edg-storage.js",
+    "hasCanvas": true,
+    "hasSvg": true,
+    "scripts": [
+      "vqvtn/vqvtn2/assets/storage-context/edg-storage.js",
+      "vqvtn/vqvtn2/assets/mathjax/mathjax.js",
+      "vqvtn/vqvtn2/assets/js/jquery-3.7.1.min.js",
+      "vqvtn/vqvtn2/assets/js/confetti.browser.min.js",
+      "vqvtn/vqvtn2/assets/js/lang.js",
+      "vqvtn/vqvtn2/assets/js/script.js",
+      "vqvtn/vqvtn2/assets/font-settings/edg-font-settings.js",
+      "vqvtn/vqvtn2/assets/font-settings/edg-font-settings-init.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "vqvtn/vqvtn2/assets/css/bs.css",
+      "vqvtn/vqvtn2/assets/font/quicksand.css",
+      "vqvtn/vqvtn2/assets/css/style.css",
+      "vqvtn/vqvtn2/assets/css/style2.css",
+      "vqvtn/vqvtn2/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 25,
+    "sku": "G2",
+    "title": "📚 Hỏi Nhanh Đáp Gọn",
+    "shortDesc": "Thi đua trả lời nhanh – tính điểm ngay tại lớp. Học sinh vừa chơi vừa hiểu bài, lớp học cực nhiều năng lượng. Hỗ trợ đầy đủ trắc nghiệm – tự luận – đúng sai.",
+    "summary": "Thi đua trả lời nhanh – tính điểm ngay tại lớp. Học sinh vừa chơi vừa hiểu bài, lớp học cực nhiều năng lượng. Hỗ trợ đầy đủ trắc nghiệm – tự luận – đúng sai.",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/04/game2-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/hoi-nhanh-dap-gon/",
+    "trialUrl": "https://trochoilophoc.com/play_tctn",
+    "storageKey": "edg_trochoitracnghiem_demo",
+    "pluginPath": "tctn/tctn1/assets/storage-context/edg-storage.js",
+    "hasCanvas": false,
+    "hasSvg": true,
+    "scripts": [
+      "tctn/tctn1/assets/storage-context/edg-storage.js",
+      "tctn/tctn1/assets/mathjax/mathjax.js",
+      "tctn/tctn1/assets/js/jquery-3.7.1.min.js",
+      "tctn/tctn1/assets/js/confetti.browser.min.js",
+      "tctn/tctn1/assets/js/lang.js",
+      "tctn/tctn1/assets/js/script.js",
+      "tctn/tctn1/assets/font-settings/edg-font-settings.js",
+      "tctn/tctn1/assets/font-settings/edg-font-settings-init.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "tctn/tctn1/assets/css/style.css",
+      "tctn/tctn1/assets/font-settings/edg-font-settings.css"
+    ]
+  },
+  {
+    "index": 26,
+    "sku": "G1",
+    "title": "🎡 Vòng Quay May Mắn",
+    "shortDesc": "Quay để chọn học sinh ngẫu nhiên, bốc thăm câu hỏi hoặc chia đội. Trò chơi vui – công bằng – dễ dùng cho mọi tiết học. Giúp lớp học sôi động ngay lập tức và tăng tương tác mạnh.",
+    "summary": "Quay để chọn học sinh ngẫu nhiên, bốc thăm câu hỏi hoặc chia đội. Trò chơi vui – công bằng – dễ dùng cho mọi tiết học. Giúp lớp học sôi động ngay lập tức và tăng tương tác mạnh.",
+    "tags": [],
+    "type": "web_html5",
+    "img": "https://trochoilophoc.com/wp-content/uploads/2026/04/game5-800x450.jpg",
+    "detailUrl": "https://trochoilophoc.com/san-pham/vong-quay-may-man/",
+    "trialUrl": "https://trochoilophoc.com/play_vqhs",
+    "storageKey": null,
+    "pluginPath": "vqhs/vqhs1/assets/font-settings/edg-font-settings.css",
+    "hasCanvas": true,
+    "hasSvg": true,
+    "scripts": [
+      "vqhs/vqhs1/assets/font-settings/edg-font-settings.js",
+      "vqhs/vqhs1/assets/font-settings/edg-font-settings-init.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "styles": [
+      "vqhs/vqhs1/assets/font-settings/edg-font-settings.css"
+    ]
+  }
+];
+
+const PLANS = [
+  {
+    "id": "3-thang",
+    "variationId": 15506,
+    "badge": "Khởi đầu linh hoạt",
+    "name": "Gói 3 Tháng",
+    "duration": "90 ngày sử dụng",
+    "originalPrice": "399.000đ",
+    "discount": "Tiết kiệm 45%",
+    "price": "219.000đ",
+    "perMonth": "~73.000đ / tháng",
+    "featured": false,
+    "perks": [
+      "Mở khóa cả 26 trò chơi",
+      "Miễn phí game mới cập nhật",
+      "Chơi Online & Tải ZIP Offline"
+    ]
+  },
+  {
+    "id": "6-thang",
+    "variationId": 15507,
+    "badge": "⭐ Phổ biến cho 1 học kỳ",
+    "name": "Gói 6 Tháng",
+    "duration": "180 ngày sử dụng",
+    "originalPrice": "699.000đ",
+    "discount": "Tiết kiệm 57%",
+    "price": "299.000đ",
+    "perMonth": "~49.833đ / tháng",
+    "featured": true,
+    "perks": [
+      "Mở khóa cả 26 trò chơi",
+      "Miễn phí game mới cập nhật",
+      "Chơi Online & Tải ZIP Offline"
+    ]
+  },
+  {
+    "id": "1-nam",
+    "variationId": 15508,
+    "badge": "🔥 Tiết kiệm nhất",
+    "name": "Gói 1 Năm",
+    "duration": "365 ngày sử dụng",
+    "originalPrice": "1.190.000đ",
+    "discount": "Tiết kiệm 66%",
+    "price": "399.000đ",
+    "perMonth": "~33.250đ / tháng",
+    "featured": false,
+    "perks": [
+      "Mở khóa cả 26 trò chơi",
+      "Miễn phí game mới cập nhật",
+      "Chơi Online & Tải ZIP Offline"
+    ]
+  }
+];
+
+
+const gridEl = document.getElementById('edg-combo-games-grid');
+const countEl = document.getElementById('edg-combo-search-count');
+const searchInput = document.getElementById('edg-combo-game-search');
+const tagSelect = document.getElementById('edg-combo-tag-select');
+const typeSelect = document.getElementById('edg-combo-type-select');
+const tagPills = document.querySelectorAll('#edg-combo-tag-pills .edg-clp-tag-pill');
+
+const pricingModal = document.getElementById('edg-combo-pricing-modal');
+const plansGridEl = document.getElementById('edg-plans-grid');
+const detailModal = document.getElementById('edg-game-detail-modal');
+const detailBodyEl = document.getElementById('edg-game-detail-body');
+const stickyBar = document.getElementById('edg-clp-sticky-bar');
+const heroSection = document.getElementById('edg-clp-hero');
+const cartCountEl = document.getElementById('edg-cart-count');
+const toastEl = document.getElementById('edg-toast');
+
+let activeTag = '';
+let activeType = '';
+let cartCount = 0;
+
+function normalizeText(str = '') {
+  return str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase();
+}
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('is-show');
+  setTimeout(() => toastEl.classList.remove('is-show'), 2600);
+}
+
+function renderGames() {
+  const q = normalizeText(searchInput?.value?.trim() || '');
+  const filtered = GAMES.filter((g) => {
+    const hay = normalizeText(`${g.title} ${g.sku} ${g.shortDesc} ${g.tags.join(' ')}`);
+    const matchSearch = !q || hay.includes(q);
+    const matchTag = !activeTag || g.tags.includes(activeTag);
+    const matchType = !activeType || g.type === activeType;
+    return matchSearch && matchTag && matchType;
+  });
+
+  countEl.textContent =
+    q || activeTag || activeType
+      ? `${filtered.length} / ${GAMES.length} game`
+      : `${GAMES.length} game`;
+
+  gridEl.innerHTML = filtered
+    .map((g) => {
+      const isWeb = g.type === 'web_html5';
+      const badgeClass = isWeb
+        ? 'edg-clp-game-card__included-tag'
+        : 'edg-clp-game-card__included-tag edg-clp-game-card__included-tag--offline';
+      const badgeLabel = isWeb ? 'HTML5 Web' : 'Offline Pack';
+      const trialAction = g.trialUrl
+        ? `<a href="${g.trialUrl}" target="_blank" rel="noopener noreferrer" class="edg-clp-game-btn edg-clp-game-btn--trial">▶ Chơi thử</a>`
+        : `<button type="button" class="edg-clp-game-btn edg-clp-game-btn--trial" data-open-detail="${g.index}">📦 Xem gói</button>`;
+
+      return `
+        <article class="edg-clp-game-card">
+          <div class="edg-clp-game-card__media">
+            <img src="${g.img}" alt="${g.title}" loading="lazy" />
+            <span class="edg-clp-game-card__sku">${g.sku}</span>
+            <span class="${badgeClass}">${badgeLabel}</span>
+          </div>
+          <div class="edg-clp-game-card__body">
+            <h3 class="edg-clp-game-card__title">${g.title}</h3>
+            <p class="edg-clp-game-card__desc">${g.shortDesc || g.summary}</p>
+            <div class="edg-clp-game-card__actions">
+              ${trialAction}
+              <button type="button" class="edg-clp-game-btn edg-clp-game-btn--detail" data-open-detail="${g.index}">
+                🔍 Kỹ thuật
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+function renderPlans() {
+  plansGridEl.innerHTML = PLANS.map(
+    (p) => `
+    <div class="edg-plan-card ${p.featured ? 'edg-plan-card--featured' : ''}">
+      <span class="edg-plan-card__badge">${p.badge}</span>
+      <h3>${p.name}</h3>
+      <small>${p.duration} · ${p.discount}</small>
+      <div>
+        <span class="edg-plan-card__orig">${p.originalPrice}</span>
+        <div class="edg-plan-card__price">${p.price}</div>
+        <small>${p.perMonth}</small>
+      </div>
+      <ul>${p.perks.map((perk) => `<li>✓ ${perk}</li>`).join('')}</ul>
+      <button type="button" class="edg-clp-btn edg-clp-btn--primary edg-clp-btn--block" data-select-plan="${p.name}">
+        ⚡ Chọn ${p.name}
+      </button>
+    </div>
+  `
+  ).join('');
+}
+
+function openGameDetail(index) {
+  const g = GAMES.find((item) => item.index === Number(index));
+  if (!g) return;
+
+  const techList = [];
+  if (g.hasCanvas) techList.push('HTML5 Canvas');
+  if (g.hasSvg) techList.push('SVG');
+  if (g.scripts.some((s) => s.includes('mathjax'))) techList.push('MathJax');
+  if (g.scripts.some((s) => s.includes('createjs'))) techList.push('CreateJS');
+  if (g.scripts.some((s) => s.includes('confetti'))) techList.push('Canvas Confetti');
+  if (!techList.length) techList.push(g.type === 'web_html5' ? 'DOM / CSS / JS' : 'Offline PowerPoint / ZIP');
+
+  detailBodyEl.innerHTML = `
+    <span class="edg-clp-eyebrow">${g.sku} · ${g.type === 'web_html5' ? 'Web HTML5' : 'Offline Pack'}</span>
+    <h2 id="edg-detail-title">${g.title}</h2>
+    <p>${g.summary || g.shortDesc}</p>
+    <div class="edg-detail-meta">
+      <div><strong>Công nghệ phát hiện:</strong> ${techList.join(', ')}</div>
+      <div><strong>Storage Key (localStorage):</strong> <code>${g.storageKey || 'Không dùng / In-memory'}</code></div>
+      <div><strong>Thư mục Plugin gốc:</strong> <code>${g.pluginPath || 'Offline package (no web runtime)'}</code></div>
+      <div><strong>Scripts chính:</strong> ${g.scripts.length ? g.scripts.map((s) => `<code>${s}</code>`).join(' ') : '<em>Không có</em>'}</div>
+    </div>
+    <div class="edg-clp-game-card__actions">
+      ${
+        g.trialUrl
+          ? `<a href="${g.trialUrl}" target="_blank" rel="noopener noreferrer" class="edg-clp-btn edg-clp-btn--primary">▶ Mở bản chơi thử</a>`
+          : ''
+      }
+      <a href="${g.detailUrl}" target="_blank" rel="noopener noreferrer" class="edg-clp-btn edg-clp-btn--navy">🌐 Xem trang gốc</a>
+    </div>
+  `;
+
+  detailModal.classList.add('is-open');
+  detailModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function toggleModal(modal, open) {
+  modal.classList.toggle('is-open', open);
+  modal.setAttribute('aria-hidden', String(!open));
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+searchInput?.addEventListener('input', renderGames);
+
+tagSelect?.addEventListener('change', (e) => {
+  activeTag = e.target.value;
+  tagPills.forEach((p) => p.classList.toggle('is-active', (p.dataset.tag || '') === activeTag));
+  renderGames();
+});
+
+typeSelect?.addEventListener('change', (e) => {
+  activeType = e.target.value;
+  renderGames();
+});
+
+tagPills.forEach((pill) => {
+  pill.addEventListener('click', () => {
+    const clicked = pill.dataset.tag || '';
+    activeTag = activeTag === clicked && clicked !== '' ? '' : clicked;
+    if (tagSelect) tagSelect.value = activeTag;
+    tagPills.forEach((p) => p.classList.toggle('is-active', (p.dataset.tag || '') === activeTag));
+    renderGames();
+  });
+});
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-open-combo-pricing]')) {
+    toggleModal(pricingModal, true);
+  }
+  if (e.target.closest('[data-close-combo-pricing]')) {
+    toggleModal(pricingModal, false);
+  }
+  if (e.target.closest('[data-close-game-detail]')) {
+    toggleModal(detailModal, false);
+  }
+  const detailBtn = e.target.closest('[data-open-detail]');
+  if (detailBtn) {
+    openGameDetail(detailBtn.dataset.openDetail);
+  }
+  const planBtn = e.target.closest('[data-select-plan]');
+  if (planBtn) {
+    cartCount += 1;
+    cartCountEl.textContent = String(cartCount);
+    toggleModal(pricingModal, false);
+    showToast(`Đã thêm "${planBtn.dataset.selectPlan}" vào giỏ hàng!`);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    toggleModal(pricingModal, false);
+    toggleModal(detailModal, false);
+  }
+});
+
+if (stickyBar && heroSection) {
+  const onScroll = () => {
+    const rect = heroSection.getBoundingClientRect();
+    stickyBar.classList.toggle('is-visible', rect.bottom < 80);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+renderPlans();
+renderGames();
+
+})();
+</script>
+</body>
+</html>
