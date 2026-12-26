@@ -1,4 +1,4 @@
-import { GAMES, PLANS } from '../data/games.js';
+import { GAMES } from '../data/games.js';
 
 const gridEl = document.getElementById('edg-combo-games-grid');
 const countEl = document.getElementById('edg-combo-search-count');
@@ -7,18 +7,11 @@ const tagSelect = document.getElementById('edg-combo-tag-select');
 const typeSelect = document.getElementById('edg-combo-type-select');
 const tagPills = document.querySelectorAll('#edg-combo-tag-pills .edg-clp-tag-pill');
 
-const pricingModal = document.getElementById('edg-combo-pricing-modal');
-const plansGridEl = document.getElementById('edg-plans-grid');
 const detailModal = document.getElementById('edg-game-detail-modal');
 const detailBodyEl = document.getElementById('edg-game-detail-body');
-const stickyBar = document.getElementById('edg-clp-sticky-bar');
-const heroSection = document.getElementById('edg-clp-hero');
-const cartCountEl = document.getElementById('edg-cart-count');
-const toastEl = document.getElementById('edg-toast');
 
 let activeTag = '';
 let activeType = '';
-let cartCount = 0;
 
 function normalizeText(str = '') {
   return str
@@ -27,12 +20,6 @@ function normalizeText(str = '') {
     .replace(/đ/g, 'd')
     .replace(/Đ/g, 'D')
     .toLowerCase();
-}
-
-function showToast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add('is-show');
-  setTimeout(() => toastEl.classList.remove('is-show'), 2600);
 }
 
 function renderGames() {
@@ -59,7 +46,7 @@ function renderGames() {
       const badgeLabel = isWeb ? 'HTML5 Web' : 'Offline Pack';
       const trialAction = g.trialUrl
         ? `<a href="${g.trialUrl}" target="_blank" rel="noopener noreferrer" class="edg-clp-game-btn edg-clp-game-btn--trial">▶ Chơi thử</a>`
-        : `<button type="button" class="edg-clp-game-btn edg-clp-game-btn--trial" data-open-detail="${g.index}">📦 Xem gói</button>`;
+        : `<button type="button" class="edg-clp-game-btn edg-clp-game-btn--trial" data-open-detail="${g.index}">📦 Chi tiết</button>`;
 
       return `
         <article class="edg-clp-game-card">
@@ -82,27 +69,6 @@ function renderGames() {
       `;
     })
     .join('');
-}
-
-function renderPlans() {
-  plansGridEl.innerHTML = PLANS.map(
-    (p) => `
-    <div class="edg-plan-card ${p.featured ? 'edg-plan-card--featured' : ''}">
-      <span class="edg-plan-card__badge">${p.badge}</span>
-      <h3>${p.name}</h3>
-      <small>${p.duration} · ${p.discount}</small>
-      <div>
-        <span class="edg-plan-card__orig">${p.originalPrice}</span>
-        <div class="edg-plan-card__price">${p.price}</div>
-        <small>${p.perMonth}</small>
-      </div>
-      <ul>${p.perks.map((perk) => `<li>✓ ${perk}</li>`).join('')}</ul>
-      <button type="button" class="edg-clp-btn edg-clp-btn--primary edg-clp-btn--block" data-select-plan="${p.name}">
-        ⚡ Chọn ${p.name}
-      </button>
-    </div>
-  `
-  ).join('');
 }
 
 function openGameDetail(index) {
@@ -172,12 +138,6 @@ tagPills.forEach((pill) => {
 });
 
 document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-open-combo-pricing]')) {
-    toggleModal(pricingModal, true);
-  }
-  if (e.target.closest('[data-close-combo-pricing]')) {
-    toggleModal(pricingModal, false);
-  }
   if (e.target.closest('[data-close-game-detail]')) {
     toggleModal(detailModal, false);
   }
@@ -185,30 +145,12 @@ document.addEventListener('click', (e) => {
   if (detailBtn) {
     openGameDetail(detailBtn.dataset.openDetail);
   }
-  const planBtn = e.target.closest('[data-select-plan]');
-  if (planBtn) {
-    cartCount += 1;
-    cartCountEl.textContent = String(cartCount);
-    toggleModal(pricingModal, false);
-    showToast(`Đã thêm "${planBtn.dataset.selectPlan}" vào giỏ hàng!`);
-  }
 });
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    toggleModal(pricingModal, false);
     toggleModal(detailModal, false);
   }
 });
 
-if (stickyBar && heroSection) {
-  const onScroll = () => {
-    const rect = heroSection.getBoundingClientRect();
-    stickyBar.classList.toggle('is-visible', rect.bottom < 80);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-}
-
-renderPlans();
 renderGames();
