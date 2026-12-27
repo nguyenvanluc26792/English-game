@@ -1010,6 +1010,23 @@ h1, h2, h3, h4 {
   align-items: start;
 }
 
+.edg-vdt-quiz-box {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+}
+
+.edg-vdt-quiz-box .edg-quiz-q {
+  min-height: 54px;
+}
+
+#edg-vdt-fb {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  line-height: 1.35;
+}
+
 .edg-vdt-cam-box {
   display: flex;
   flex-direction: column;

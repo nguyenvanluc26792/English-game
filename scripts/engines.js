@@ -938,6 +938,13 @@ function mountPoseCameraQuiz(root, game) {
   }
 
   let lastVideoTime = -1;
+  let lastFbText = '';
+  const setFeedback = (msg) => {
+    if (msg !== lastFbText) {
+      lastFbText = msg;
+      fbEl.textContent = msg;
+    }
+  };
   function loop() {
     if (video.readyState >= 2) {
       ctx.save();
@@ -956,14 +963,14 @@ function mountPoseCameraQuiz(root, game) {
         if (!locked && idx < questions.length) {
           const state = hold.update(sample, now);
           if (!sample.valid) {
-            fbEl.textContent = sample.reason;
+            setFeedback(sample.reason);
           } else if (state.needsRelease) {
-            fbEl.textContent = '⬇️ Hạ tay xuống tư thế nghỉ để trả lời câu tiếp theo!';
+            setFeedback('⬇️ Hạ tay xuống tư thế nghỉ để trả lời câu tiếp theo!');
           } else if (sample.id) {
             const matchIdx = currentPoses.findIndex((p) => p.id === sample.id);
-            fbEl.textContent = `🎯 Đang giữ dáng ${String.fromCharCode(65 + matchIdx)} (${Math.round(state.progress * 100)}%)...`;
+            setFeedback(`🎯 Đang giữ dáng ${String.fromCharCode(65 + matchIdx)} (${Math.round(state.progress * 100)}%)...`);
           } else {
-            fbEl.textContent = 'Tạo dáng giống 1 trong 4 hình mẫu A/B/C/D!';
+            setFeedback('Tạo dáng giống 1 trong 4 hình mẫu A/B/C/D!');
           }
           currentPoses.forEach((p, i) => {
             const fill = root.querySelector(`#edg-vdt-fill-${i}`);
