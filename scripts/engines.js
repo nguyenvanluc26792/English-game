@@ -611,30 +611,32 @@ const ALL_16_POSES = build16Poses();
 
 function makePoseSvg(pose) {
   const p = pose.points;
-  const mapX = (x) => 45 + x * 24;
-  const mapY = (y) => 36 + y * 24;
-  const arm = (a, b, color) =>
-    `<line x1="${mapX(a[0])}" y1="${mapY(a[1])}" x2="${mapX(b[0])}" y2="${mapY(b[1])}" stroke="${color}" stroke-width="8" stroke-linecap="round"/>`;
+  const mapX = (x) => 52 + x * 28;
+  const mapY = (y) => 44 + y * 26;
+  const arm = (a, b, color, w = 10) =>
+    `<line x1="${mapX(a[0])}" y1="${mapY(a[1])}" x2="${mapX(b[0])}" y2="${mapY(b[1])}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
   const sxL = mapX(p.ls[0]), syL = mapY(p.ls[1]);
   const sxR = mapX(p.rs[0]), syR = mapY(p.rs[1]);
   const wxL = mapX(p.lw[0]), wyL = mapY(p.lw[1]);
   const wxR = mapX(p.rw[0]), wyR = mapY(p.rw[1]);
-  return `<svg viewBox="0 0 90 82" width="76" height="70" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;flex-shrink:0">
-    <!-- Torso / Shirt -->
-    <path d="M ${sxL - 4} ${syL - 2} L ${sxR + 4} ${syR - 2} L ${sxR + 2} ${syR + 34} Q 45 ${syR + 38} ${sxL - 2} ${syL + 34} Z" fill="#2563eb" rx="6"/>
-    <!-- Neck & Head -->
-    <rect x="41" y="24" width="8" height="8" rx="3" fill="#fed7aa"/>
-    <circle cx="45" cy="17" r="10.5" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
-    <path d="M 35 15 Q 45 4 55 15" fill="#0f172a"/>
-    <circle cx="41.5" cy="17" r="1.3" fill="#0f172a"/>
-    <circle cx="48.5" cy="17" r="1.3" fill="#0f172a"/>
-    <path d="M 42 21 Q 45 23.5 48 21" fill="none" stroke="#9a3412" stroke-width="1.4" stroke-linecap="round"/>
+  return `<svg viewBox="0 0 104 96" width="96" height="88" class="edg-vdt-pose-svg">
+    <!-- White school shirt + red scarf -->
+    <path d="M ${sxL - 5} ${syL - 2} L ${sxR + 5} ${syR - 2} L ${sxR + 4} ${syR + 40} Q 52 ${syR + 45} ${sxL - 4} ${syL + 40} Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polygon points="44,${syL - 2} 60,${syL - 2} 52,${syL + 14}" fill="#ef4444"/>
+    <polygon points="49,${syL + 10} 55,${syL + 10} 52,${syL + 26}" fill="#dc2626"/>
+    <!-- Head & Hair -->
+    <rect x="47" y="29" width="10" height="9" rx="4" fill="#fed7aa"/>
+    <circle cx="52" cy="20" r="13.5" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+    <path d="M 39 18 Q 52 2 65 18 Q 59 11 52 13 Q 45 11 39 18 Z" fill="#1e293b"/>
+    <circle cx="47.5" cy="20.5" r="1.7" fill="#0f172a"/>
+    <circle cx="56.5" cy="20.5" r="1.7" fill="#0f172a"/>
+    <path d="M 48 25 Q 52 28.5 56 25" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
     <!-- Upper & Lower Arms -->
-    ${arm(p.ls, p.le, '#3b82f6')}${arm(p.le, p.lw, '#fed7aa')}
-    ${arm(p.rs, p.re, '#3b82f6')}${arm(p.re, p.rw, '#fed7aa')}
+    ${arm(p.ls, p.le, '#ffffff', 11)}${arm(p.le, p.lw, '#fed7aa', 9.5)}
+    ${arm(p.rs, p.re, '#ffffff', 11)}${arm(p.re, p.rw, '#fed7aa', 9.5)}
     <!-- Hands -->
-    <circle cx="${wxL}" cy="${wyL}" r="5.2" fill="#ff7a00" stroke="#fff" stroke-width="1.5"/>
-    <circle cx="${wxR}" cy="${wyR}" r="5.2" fill="#ff7a00" stroke="#fff" stroke-width="1.5"/>
+    <circle cx="${wxL}" cy="${wyL}" r="6.5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="${wxR}" cy="${wyR}" r="6.5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
   </svg>`;
 }
 
@@ -815,24 +817,32 @@ function mountPoseCameraQuiz(root, game) {
   const hold = new PoseEngine.Hold(1000);
 
   root.innerHTML = `
-    <div class="edg-play-stage">
-      <div class="edg-quiz-meta">
-        <span id="edg-vdt-progress">Câu 1 / ${questions.length}</span>
-        <span id="edg-vdt-status">📷 Đang khởi tạo Camera &amp; PoseLandmarker...</span>
-        <span>Điểm: <strong id="edg-vdt-score">0</strong></span>
+    <div class="edg-vdt-stage">
+      <div class="edg-vdt-hero-banner">
+        <div class="edg-vdt-decor edg-vdt-decor--left">🌈☁️</div>
+        <div class="edg-vdt-decor edg-vdt-decor--right">🎈🎈</div>
+        <h3 class="edg-vdt-question" id="edg-vdt-q"></h3>
+        <div class="edg-vdt-feedback-pill" id="edg-vdt-fb">Đứng giữa khung hình và tạo dáng theo hình mẫu A/B/C/D!</div>
       </div>
-      <div class="edg-vdt-layout">
-        <div class="edg-vdt-cam-box">
+
+      <div class="edg-vdt-arena">
+        <div class="edg-vdt-col" id="edg-vdt-col-left"></div>
+        <div class="edg-vdt-cam-center">
           <video id="edg-vdt-video" autoplay playsinline muted style="display:none"></video>
-          <canvas id="edg-vdt-canvas" width="480" height="360"></canvas>
-          <div class="edg-play-controls">
-            <button type="button" class="edg-clp-btn edg-clp-btn--primary" id="edg-vdt-start-cam">📷 Bật Camera</button>
-          </div>
+          <canvas id="edg-vdt-canvas" width="400" height="300"></canvas>
+          <div class="edg-vdt-cam-status" id="edg-vdt-status">📷 Đang bật camera...</div>
         </div>
-        <div class="edg-vdt-quiz-box">
-          <h3 class="edg-quiz-q" id="edg-vdt-q"></h3>
-          <div class="edg-vdt-zones" id="edg-vdt-zones"></div>
-          <div class="edg-play-result" id="edg-vdt-fb">Đưa 2 vai, khuỷu tay &amp; cổ tay vào khung hình và tạo dáng theo hình mẫu (giữ 1 giây).</div>
+        <div class="edg-vdt-col" id="edg-vdt-col-right"></div>
+      </div>
+
+      <div class="edg-vdt-footer">
+        <div>
+          <strong id="edg-vdt-progress">Câu 1 / ${questions.length}</strong>
+          <small>TẠO DÁNG ĐỂ CHỌN ĐÁP ÁN</small>
+        </div>
+        <div class="edg-vdt-footer-right">
+          <span>Điểm lớp: <strong id="edg-vdt-score">0</strong></span>
+          <button type="button" class="edg-vdt-mini-btn" id="edg-vdt-start-cam">Thử lại camera</button>
         </div>
       </div>
     </div>
@@ -845,7 +855,8 @@ function mountPoseCameraQuiz(root, game) {
   const progEl = root.querySelector('#edg-vdt-progress');
   const scoreEl = root.querySelector('#edg-vdt-score');
   const qEl = root.querySelector('#edg-vdt-q');
-  const zonesEl = root.querySelector('#edg-vdt-zones');
+  const colLeftEl = root.querySelector('#edg-vdt-col-left');
+  const colRightEl = root.querySelector('#edg-vdt-col-right');
   const fbEl = root.querySelector('#edg-vdt-fb');
   const startCamBtn = root.querySelector('#edg-vdt-start-cam');
 
@@ -853,18 +864,18 @@ function mountPoseCameraQuiz(root, game) {
     if (locked || idx >= questions.length) return;
     locked = true;
     const item = questions[idx];
-    const btns = zonesEl.querySelectorAll('.edg-vdt-zone-btn');
+    const btns = root.querySelectorAll('.edg-vdt-ans-card');
     btns.forEach((b) => (b.disabled = true));
     if (chosen === item.answer) {
       btns[chosen]?.classList.add('is-correct');
       score += 1;
       scoreEl.textContent = String(score);
-      fbEl.textContent = `✅ Chính xác! Đáp án ${String.fromCharCode(65 + chosen)}.`;
+      setFeedback(`✅ Chính xác! Đáp án ${String.fromCharCode(65 + chosen)}.`);
       playSuccess();
     } else {
       btns[chosen]?.classList.add('is-wrong');
       btns[item.answer]?.classList.add('is-correct');
-      fbEl.textContent = `❌ Chưa đúng! Đáp án đúng là ${String.fromCharCode(65 + item.answer)}.`;
+      setFeedback(`❌ Chưa đúng! Đáp án đúng là ${String.fromCharCode(65 + item.answer)}.`);
       playFail();
     }
     setTimeout(() => {
@@ -876,12 +887,25 @@ function mountPoseCameraQuiz(root, game) {
     }, 1300);
   }
 
+  const cardThemes = ['a', 'b', 'c', 'd'];
+  function makeCardHtml(opt, i) {
+    return `
+      <button type="button" class="edg-vdt-ans-card edg-vdt-ans-card--${cardThemes[i]}" data-vdt-opt="${i}">
+        <span class="edg-vdt-letter">${String.fromCharCode(65 + i)}</span>
+        ${makePoseSvg(currentPoses[i])}
+        <span class="edg-vdt-ans-text">${opt}</span>
+        <div class="edg-vdt-ans-bar"><div class="edg-vdt-ans-fill" id="edg-vdt-fill-${i}" style="width:0%"></div></div>
+      </button>
+    `;
+  }
+
   function renderQuestion() {
     if (idx >= questions.length) {
-      qEl.textContent = `🎉 Hoàn thành! Điểm: ${score} / ${questions.length}`;
-      zonesEl.innerHTML = `<button type="button" class="edg-clp-btn edg-clp-btn--primary" id="edg-vdt-replay">↺ Chơi lại</button>`;
-      fbEl.textContent = 'Bạn có thể bấm Chơi lại để tiếp tục.';
-      zonesEl.querySelector('#edg-vdt-replay').addEventListener('click', () => {
+      qEl.textContent = `🎉 Hoàn thành! Điểm lớp: ${score} / ${questions.length}`;
+      colLeftEl.innerHTML = '';
+      colRightEl.innerHTML = `<button type="button" class="edg-clp-btn edg-clp-btn--primary" id="edg-vdt-replay">↺ Chơi lại</button>`;
+      setFeedback('Hoàn thành lượt chơi! Bấm Chơi lại để tiếp tục.');
+      colRightEl.querySelector('#edg-vdt-replay').addEventListener('click', () => {
         idx = 0;
         score = 0;
         scoreEl.textContent = '0';
@@ -894,23 +918,9 @@ function mountPoseCameraQuiz(root, game) {
     const item = questions[idx];
     progEl.textContent = `Câu ${idx + 1} / ${questions.length}`;
     qEl.textContent = item.q;
-    zonesEl.innerHTML = item.options
-      .map(
-        (opt, i) => `
-      <button type="button" class="edg-vdt-zone-btn" data-vdt-opt="${i}" data-pose-id="${currentPoses[i].id}">
-        <div class="edg-vdt-zone-head">
-          ${makePoseSvg(currentPoses[i])}
-          <div style="flex:1">
-            <strong>${String.fromCharCode(65 + i)}. ${opt}</strong>
-            <div style="font-size:11.5px;color:#64748b">Tạo dáng giống hình mẫu &amp; giữ 1s</div>
-          </div>
-        </div>
-        <div class="edg-vdt-zone-meter"><div class="edg-vdt-zone-fill" id="edg-vdt-fill-${i}" style="width:0%;background:#ff7a00"></div></div>
-      </button>
-    `
-      )
-      .join('');
-    zonesEl.querySelectorAll('[data-vdt-opt]').forEach((b) => {
+    colLeftEl.innerHTML = makeCardHtml(item.options[0], 0) + makeCardHtml(item.options[1], 1);
+    colRightEl.innerHTML = makeCardHtml(item.options[2], 2) + makeCardHtml(item.options[3], 3);
+    root.querySelectorAll('[data-vdt-opt]').forEach((b) => {
       b.addEventListener('click', () => submitAnswer(Number(b.dataset.vdtOpt)));
     });
   }

@@ -744,7 +744,7 @@ h1, h2, h3, h4 {
 
 /* Offline Game Player & Engines */
 .edg-modal__dialog--player {
-  max-width: 920px;
+  max-width: 1120px;
 }
 
 .edg-player-header {
@@ -1097,5 +1097,213 @@ h1, h2, h3, h4 {
 @media (max-width: 760px) {
   .edg-vdt-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+/* G22 Full Classroom 3-Column Layout */
+.edg-vdt-stage {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #bae6fd;
+  background: #f8fafc;
+}
+
+.edg-vdt-hero-banner {
+  position: relative;
+  background: linear-gradient(180deg, #6ecbf5 0%, #bae6fd 100%);
+  padding: 36px 24px 28px;
+  text-align: center;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.edg-vdt-decor {
+  position: absolute;
+  top: 10px;
+  font-size: 38px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.edg-vdt-decor--left { left: 16px; }
+.edg-vdt-decor--right { right: 16px; }
+
+.edg-vdt-question {
+  font-size: 30px;
+  font-weight: 800;
+  color: #152960;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.edg-vdt-feedback-pill {
+  background: rgba(255, 255, 255, 0.85);
+  color: #0f172a;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 999px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.edg-vdt-arena {
+  display: grid;
+  grid-template-columns: 1fr 270px 1fr;
+  background: #152960;
+}
+
+.edg-vdt-col {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+
+.edg-vdt-ans-card {
+  position: relative;
+  border: 0;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  text-align: left;
+  min-height: 112px;
+  transition: filter 0.15s ease;
+}
+
+.edg-vdt-ans-card:hover {
+  filter: brightness(1.04);
+}
+
+.edg-vdt-ans-card--a { background: #00e676; }
+.edg-vdt-ans-card--b { background: #ff6d00; }
+.edg-vdt-ans-card--c { background: #ffff00; }
+.edg-vdt-ans-card--d { background: #00d4e6; }
+
+.edg-vdt-ans-card.is-correct {
+  outline: 4px solid #16a34a;
+  outline-offset: -4px;
+}
+
+.edg-vdt-ans-card.is-wrong {
+  opacity: 0.55;
+}
+
+.edg-vdt-letter {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.edg-vdt-pose-svg {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.16));
+}
+
+.edg-vdt-ans-text {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  flex: 1;
+}
+
+.edg-vdt-ans-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.edg-vdt-ans-fill {
+  height: 100%;
+  background: #152960;
+  transition: width 0.08s linear;
+}
+
+.edg-vdt-cam-center {
+  background: #152960;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  gap: 6px;
+}
+
+.edg-vdt-cam-center #edg-vdt-canvas {
+  width: 100%;
+  height: 196px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.edg-vdt-cam-status {
+  color: #cbd5e1;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.edg-vdt-footer {
+  background: #fff;
+  padding: 10px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--clp-line);
+  font-size: 13px;
+}
+
+.edg-vdt-footer small {
+  display: block;
+  font-size: 11px;
+  color: var(--clp-muted);
+}
+
+.edg-vdt-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.edg-vdt-mini-btn {
+  border: 1px solid #bae6fd;
+  background: #eff6ff;
+  color: #152960;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .edg-vdt-arena {
+    grid-template-columns: 1fr;
+  }
+  .edg-vdt-question {
+    font-size: 22px;
+  }
+  .edg-vdt-ans-text {
+    font-size: 18px;
   }
 }
