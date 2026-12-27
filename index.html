@@ -2682,17 +2682,30 @@ const ALL_16_POSES = build16Poses();
 
 function makePoseSvg(pose) {
   const p = pose.points;
-  const mapX = (x) => 40 + x * 24;
-  const mapY = (y) => 28 + y * 24;
-  const line = (a, b) =>
-    `<line x1="${mapX(a[0])}" y1="${mapY(a[1])}" x2="${mapX(b[0])}" y2="${mapY(b[1])}" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 0 80 68" width="58" height="48" style="background:#f1f5f9;border-radius:8px;flex-shrink:0">
-    <circle cx="40" cy="14" r="6" fill="#ff7a00"/>
-    ${line(p.ls, p.rs)}
-    ${line(p.ls, p.le)}${line(p.le, p.lw)}
-    ${line(p.rs, p.re)}${line(p.re, p.rw)}
-    <circle cx="${mapX(p.lw[0])}" cy="${mapY(p.lw[1])}" r="3.5" fill="#2563eb"/>
-    <circle cx="${mapX(p.rw[0])}" cy="${mapY(p.rw[1])}" r="3.5" fill="#2563eb"/>
+  const mapX = (x) => 45 + x * 24;
+  const mapY = (y) => 36 + y * 24;
+  const arm = (a, b, color) =>
+    `<line x1="${mapX(a[0])}" y1="${mapY(a[1])}" x2="${mapX(b[0])}" y2="${mapY(b[1])}" stroke="${color}" stroke-width="8" stroke-linecap="round"/>`;
+  const sxL = mapX(p.ls[0]), syL = mapY(p.ls[1]);
+  const sxR = mapX(p.rs[0]), syR = mapY(p.rs[1]);
+  const wxL = mapX(p.lw[0]), wyL = mapY(p.lw[1]);
+  const wxR = mapX(p.rw[0]), wyR = mapY(p.rw[1]);
+  return `<svg viewBox="0 0 90 82" width="76" height="70" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;flex-shrink:0">
+    <!-- Torso / Shirt -->
+    <path d="M ${sxL - 4} ${syL - 2} L ${sxR + 4} ${syR - 2} L ${sxR + 2} ${syR + 34} Q 45 ${syR + 38} ${sxL - 2} ${syL + 34} Z" fill="#2563eb" rx="6"/>
+    <!-- Neck & Head -->
+    <rect x="41" y="24" width="8" height="8" rx="3" fill="#fed7aa"/>
+    <circle cx="45" cy="17" r="10.5" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+    <path d="M 35 15 Q 45 4 55 15" fill="#0f172a"/>
+    <circle cx="41.5" cy="17" r="1.3" fill="#0f172a"/>
+    <circle cx="48.5" cy="17" r="1.3" fill="#0f172a"/>
+    <path d="M 42 21 Q 45 23.5 48 21" fill="none" stroke="#9a3412" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Upper & Lower Arms -->
+    ${arm(p.ls, p.le, '#3b82f6')}${arm(p.le, p.lw, '#fed7aa')}
+    ${arm(p.rs, p.re, '#3b82f6')}${arm(p.re, p.rw, '#fed7aa')}
+    <!-- Hands -->
+    <circle cx="${wxL}" cy="${wyL}" r="5.2" fill="#ff7a00" stroke="#fff" stroke-width="1.5"/>
+    <circle cx="${wxR}" cy="${wyR}" r="5.2" fill="#ff7a00" stroke="#fff" stroke-width="1.5"/>
   </svg>`;
 }
 
