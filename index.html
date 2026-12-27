@@ -2647,7 +2647,214 @@ function mountActionGame(root, game) {
   });
 }
 
-// 7. Camera Pose Quiz Engine (G22 - Vũ Điệu Tri Thức)
+// 7. Upper-Body Skeleton Pose Quiz Engine (G22 - Vũ Điệu Tri Thức)
+// Matches original gesture-engine.js: 6 upper-body landmarks (11,13,15,12,14,16),
+// shoulder-normalized similarity + arm-direction rules + 16 poses + Hold(1000ms) + Neutral release.
+const POSE_DIRS = ['up', 'in', 'diagonal-up', 'diagonal-down'];
+const ARM_VECTORS = {
+  up: { e: [0, 0.55], w: [0, -0.75] },
+  in: { e: [0, 0.55], w: [0.75, 0] },
+  'diagonal-up': { e: [0, 0.55], w: [0.55, -0.55] },
+  'diagonal-down': { e: [0, 0.55], w: [0.55, 0.55] },
+};
+
+function build16Poses() {
+  const poses = [];
+  let id = 1;
+  for (const l of POSE_DIRS) {
+    for (const r of POSE_DIRS) {
+      const le = [-0.5, ARM_VECTORS[l].e[1]];
+      const lw = [le[0] + ARM_VECTORS[l].w[0], le[1] + ARM_VECTORS[l].w[1]];
+      const re = [0.5, ARM_VECTORS[r].e[1]];
+      const rw = [re[0] - ARM_VECTORS[r].w[0], re[1] + ARM_VECTORS[r].w[1]];
+      poses.push({
+        id: `pose_${id++}`,
+        arms: { l, r },
+        points: { ls: [-0.5, 0], le, lw, rs: [0.5, 0], re, rw },
+        threshold: 0.78,
+      });
+    }
+  }
+  return poses;
+}
+
+const ALL_16_POSES = build16Poses();
+
+function makePoseSvg(pose) {
+  const p = pose.points;
+  const mapX = (x) => 40 + x * 24;
+  const mapY = (y) => 28 + y * 24;
+  const line = (a, b) =>
+    `<line x1="${mapX(a[0])}" y1="${mapY(a[1])}" x2="${mapX(b[0])}" y2="${mapY(b[1])}" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 80 68" width="58" height="48" style="background:#f1f5f9;border-radius:8px;flex-shrink:0">
+    <circle cx="40" cy="14" r="6" fill="#ff7a00"/>
+    ${line(p.ls, p.rs)}
+    ${line(p.ls, p.le)}${line(p.le, p.lw)}
+    ${line(p.rs, p.re)}${line(p.re, p.rw)}
+    <circle cx="${mapX(p.lw[0])}" cy="${mapY(p.lw[1])}" r="3.5" fill="#2563eb"/>
+    <circle cx="${mapX(p.rw[0])}" cy="${mapY(p.rw[1])}" r="3.5" fill="#2563eb"/>
+  </svg>`;
+}
+
+const PoseEngine = (() => {
+  const indices = { ls: 11, le: 13, lw: 15, rs: 12, re: 14, rw: 16 };
+  const limbs = [['ls', 'le'], ['le', 'lw'], ['rs', 're'], ['re', 'rw']];
+  const connections = [['ls', 'rs'], ...limbs];
+  const weights = { le: 1, lw: 1.5, re: 1, rw: 1.5 };
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const finite = (p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]);
+  const visible = (p) =>
+    !!p && Number.isFinite(p.x) && Number.isFinite(p.y) &&
+    (p.visibility ?? 0) >= 0.5 && (p.presence ?? 1) >= 0.5 &&
+    p.x >= 0.015 && p.x <= 0.985 && p.y >= 0.015 && p.y <= 0.985;
+
+  function normalize(points) {
+    if (!points || !Object.keys(indices).every((k) => finite(points[k]))) return null;
+    const origin = [(points.ls[0] + points.rs[0]) / 2, (points.ls[1] + points.rs[1]) / 2];
+    const scale = dist(points.ls, points.rs);
+    if (scale < 0.0001) return null;
+    return Object.fromEntries(
+      Object.keys(indices).map((k) => [k, [(points[k][0] - origin[0]) / scale, (points[k][1] - origin[1]) / scale]])
+    );
+  }
+
+  function similarity(points, template) {
+    const a = normalize(points), b = normalize(template);
+    if (!a || !b) return 0;
+    let positional = 0, count = 0, angular = 0;
+    for (const [k, w] of Object.entries(weights)) {
+      positional += Math.min(1, dist(a[k], b[k]) / 1.15) * w;
+      count += w;
+    }
+    for (const [from, to] of limbs) {
+      const va = [a[to][0] - a[from][0], a[to][1] - a[from][1]];
+      const vb = [b[to][0] - b[from][0], b[to][1] - b[from][1]];
+      const len = Math.hypot(...va) * Math.hypot(...vb);
+      if (!len) return 0;
+      angular += (1 - Math.max(-1, Math.min(1, (va[0] * vb[0] + va[1] * vb[1]) / len))) / 2;
+    }
+    return Math.max(0, 1 - ((positional / count) * 0.65 + (angular / limbs.length) * 0.35));
+  }
+
+  function isNeutral(points) {
+    const p = normalize(points);
+    if (!p) return false;
+    return ['l', 'r'].every((side) => {
+      const s = p[side + 's'], e = p[side + 'e'], w = p[side + 'w'];
+      return e[1] > s[1] + 0.35 && w[1] > e[1] + 0.4 && Math.abs(w[0] - e[0]) < (w[1] - e[1]) * 0.45;
+    });
+  }
+
+  function matchesArms(points, pose) {
+    const p = normalize(points);
+    if (!p) return false;
+    return ['l', 'r'].every((side) => {
+      const s = p[side + 's'], e = p[side + 'e'], w = p[side + 'w'];
+      if (e[1] < s[1] + 0.25 || Math.abs(e[0] - s[0]) > 0.9) return false;
+      const dx = w[0] - e[0], dy = w[1] - e[1];
+      const dir = pose.arms[side], inward = dx * (side === 'l' ? 1 : -1);
+      if (dir === 'up') return dy < -0.35 && Math.abs(dx) < -dy * 0.45;
+      if (dir === 'in') return inward > 0.3 && Math.abs(dy) < inward * 0.45;
+      if (dir === 'diagonal-up') return inward > 0.25 && dy < -0.25 && -dy > inward * 0.55 && -dy < inward * 1.65;
+      if (dir === 'diagonal-down') return inward > 0.25 && dy > 0.25 && dy > inward * 0.55 && dy < inward * 1.65;
+      return false;
+    });
+  }
+
+  function classify(points, poses) {
+    if (isNeutral(points)) return { id: null, neutral: true, score: 0 };
+    const ranked = poses
+      .map((pose) => ({
+        id: pose.id,
+        score: similarity(points, pose.points),
+        matches: matchesArms(points, pose),
+        threshold: pose.threshold || 0.78,
+      }))
+      .filter((p) => p.matches)
+      .sort((a, b) => b.score - a.score);
+    const best = ranked[0];
+    if (!best) return { id: null, neutral: false, score: 0 };
+    return {
+      id: best.matches && best.score >= best.threshold && best.score - (ranked[1]?.score || 0) >= 0.08 ? best.id : null,
+      score: best.score,
+      neutral: false,
+    };
+  }
+
+  function analyze(landmarks, poses, aspect = 4 / 3) {
+    const candidates = (Array.isArray(landmarks) ? landmarks : []).filter((lm) => {
+      const l = lm?.[11], r = lm?.[12];
+      if (!l || !r || ![l.x, l.y, r.x, r.y].every(Number.isFinite) || (l.visibility ?? 0) < 0.35 || (r.visibility ?? 0) < 0.35) return false;
+      const center = (l.x + r.x) / 2;
+      return center > 0.12 && center < 0.88;
+    });
+    if (candidates.length !== 1) {
+      return { valid: false, reason: candidates.length ? 'Chỉ 1 người ở trong vùng chơi.' : 'Đứng giữa khung hình để camera thấy rõ 2 vai, khuỷu tay và cổ tay.' };
+    }
+    const lm = candidates[0], points = {};
+    for (const [name, index] of Object.entries(indices)) {
+      if (!visible(lm[index])) {
+        const joint = name.endsWith('s') ? 'hai vai' : name.endsWith('e') ? 'hai khuỷu tay' : 'hai cổ tay';
+        return { valid: false, reason: `Đưa ${joint} vào khung hình và giữ rõ trước camera.` };
+      }
+      points[name] = [(1 - lm[index].x) * aspect, lm[index].y];
+    }
+    const sw = Math.abs(points.ls[0] - points.rs[0]);
+    if (sw / aspect < 0.06) return { valid: false, reason: 'Quay chính diện và lại gần để camera thấy rõ hai vai.' };
+    if (Math.abs(points.ls[1] - points.rs[1]) > sw * 0.7) return { valid: false, reason: 'Giữ hai vai cân bằng và quay chính diện camera.' };
+    return { valid: true, ...classify(points, poses), points, raw: lm };
+  }
+
+  function samplePoses(poses, count = 4) {
+    const pool = [...poses];
+    for (let i = 0; i < Math.min(count, pool.length); i++) {
+      const j = i + Math.floor(Math.random() * (pool.length - i));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return pool.slice(0, count);
+  }
+
+  class Hold {
+    constructor(holdMs = 1000) { this.holdMs = holdMs; this.reset(); }
+    clearCandidate() { this.id = null; this.since = null; this.matches = 0; }
+    reset({ blockedId = this.blockedId || null } = {}) {
+      this.blockedId = blockedId; this.armed = !blockedId; this.locked = false;
+      this.last = null; this.releaseId = null; this.releaseSince = null; this.clearCandidate();
+    }
+    update(sample, now) {
+      if (this.locked) return { progress: 1, commit: null };
+      if (this.last !== null && (now <= this.last || now - this.last > 1500)) {
+        this.clearCandidate(); this.releaseId = null; this.releaseSince = null;
+      }
+      this.last = now;
+      if (!sample.valid) {
+        this.clearCandidate(); this.releaseId = null; this.releaseSince = null;
+        return { progress: 0, commit: null, needsRelease: !!this.blockedId };
+      }
+      if (this.blockedId) {
+        const rel = sample.neutral ? 'neutral' : sample.id && sample.id !== this.blockedId ? sample.id : null;
+        if (!rel) { this.releaseId = null; this.releaseSince = null; }
+        else if (this.releaseId !== rel) { this.releaseId = rel; this.releaseSince = now; }
+        if (this.releaseSince === null || now - this.releaseSince < 500) {
+          return { progress: 0, commit: null, needsRelease: true };
+        }
+        this.blockedId = null; this.armed = true; this.releaseId = null; this.releaseSince = null;
+      }
+      if (!sample.id) { this.clearCandidate(); return { progress: 0, commit: null }; }
+      if (this.id !== sample.id) { this.clearCandidate(); this.id = sample.id; this.since = now; }
+      this.matches++;
+      const progress = Math.min(1, (now - this.since) / this.holdMs);
+      if (progress >= 1 && this.matches >= 3) {
+        this.locked = true; this.blockedId = this.id; this.armed = false;
+        return { progress: 1, commit: this.id };
+      }
+      return { progress: Math.min(progress, 0.99), commit: null };
+    }
+  }
+
+  return { analyze, Hold, connections, indices, samplePoses };
+})();
+
 function mountPoseCameraQuiz(root, game) {
   const questions = game.questions || [
     { q: 'Thủ đô của Việt Nam là gì?', options: ['Hà Nội', 'TP.HCM', 'Đà Nẵng', 'Huế'], answer: 0 },
@@ -2656,32 +2863,26 @@ function mountPoseCameraQuiz(root, game) {
     { q: 'Từ nào viết đúng chính tả?', options: ['Dành giật', 'Giành dật', 'Rành giật', 'Dành dật'], answer: 0 },
   ];
 
-  const zoneLabels = [
-    { key: 'A', hint: '🙋‍♂️ Giơ tay TRÁI lên', color: '#ef4444' },
-    { key: 'B', hint: '🙋‍♀️ Giơ tay PHẢI lên', color: '#2563eb' },
-    { key: 'C', hint: '↙️ Vẫy bên TRÁI dưới', color: '#16a34a' },
-    { key: 'D', hint: '↘️ Vẫy bên PHẢI dưới', color: '#f59e0b' },
-  ];
-
   let idx = 0;
   let score = 0;
   let locked = false;
   let stream = null;
   let rafId = null;
-  let prevPixels = null;
-  let zoneHold = [0, 0, 0, 0];
+  let landmarker = null;
+  let currentPoses = PoseEngine.samplePoses(ALL_16_POSES, 4);
+  const hold = new PoseEngine.Hold(1000);
 
   root.innerHTML = `
     <div class="edg-play-stage">
       <div class="edg-quiz-meta">
         <span id="edg-vdt-progress">Câu 1 / ${questions.length}</span>
-        <span id="edg-vdt-status">📷 Đang chờ bật camera...</span>
+        <span id="edg-vdt-status">📷 Đang khởi tạo Camera &amp; PoseLandmarker...</span>
         <span>Điểm: <strong id="edg-vdt-score">0</strong></span>
       </div>
       <div class="edg-vdt-layout">
         <div class="edg-vdt-cam-box">
           <video id="edg-vdt-video" autoplay playsinline muted style="display:none"></video>
-          <canvas id="edg-vdt-canvas" width="480" height="300"></canvas>
+          <canvas id="edg-vdt-canvas" width="480" height="360"></canvas>
           <div class="edg-play-controls">
             <button type="button" class="edg-clp-btn edg-clp-btn--primary" id="edg-vdt-start-cam">📷 Bật Camera</button>
           </div>
@@ -2689,7 +2890,7 @@ function mountPoseCameraQuiz(root, game) {
         <div class="edg-vdt-quiz-box">
           <h3 class="edg-quiz-q" id="edg-vdt-q"></h3>
           <div class="edg-vdt-zones" id="edg-vdt-zones"></div>
-          <div class="edg-play-result" id="edg-vdt-fb">Bật camera và tạo dáng vào 1 trong 4 góc A/B/C/D (hoặc bấm trực tiếp).</div>
+          <div class="edg-play-result" id="edg-vdt-fb">Đưa 2 vai, khuỷu tay &amp; cổ tay vào khung hình và tạo dáng theo hình mẫu (giữ 1 giây).</div>
         </div>
       </div>
     </div>
@@ -2697,7 +2898,7 @@ function mountPoseCameraQuiz(root, game) {
 
   const video = root.querySelector('#edg-vdt-video');
   const canvas = root.querySelector('#edg-vdt-canvas');
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const ctx = canvas.getContext('2d');
   const statusEl = root.querySelector('#edg-vdt-status');
   const progEl = root.querySelector('#edg-vdt-progress');
   const scoreEl = root.querySelector('#edg-vdt-score');
@@ -2705,11 +2906,6 @@ function mountPoseCameraQuiz(root, game) {
   const zonesEl = root.querySelector('#edg-vdt-zones');
   const fbEl = root.querySelector('#edg-vdt-fb');
   const startCamBtn = root.querySelector('#edg-vdt-start-cam');
-
-  const offCanvas = document.createElement('canvas');
-  offCanvas.width = 160;
-  offCanvas.height = 100;
-  const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
 
   function submitAnswer(chosen) {
     if (locked || idx >= questions.length) return;
@@ -2721,17 +2917,18 @@ function mountPoseCameraQuiz(root, game) {
       btns[chosen]?.classList.add('is-correct');
       score += 1;
       scoreEl.textContent = String(score);
-      fbEl.textContent = `✅ Chính xác! Chọn ${zoneLabels[chosen].key}.`;
+      fbEl.textContent = `✅ Chính xác! Đáp án ${String.fromCharCode(65 + chosen)}.`;
       playSuccess();
     } else {
       btns[chosen]?.classList.add('is-wrong');
       btns[item.answer]?.classList.add('is-correct');
-      fbEl.textContent = `❌ Chưa đúng! Đáp án đúng là ${zoneLabels[item.answer].key}.`;
+      fbEl.textContent = `❌ Chưa đúng! Đáp án đúng là ${String.fromCharCode(65 + item.answer)}.`;
       playFail();
     }
     setTimeout(() => {
       idx += 1;
-      zoneHold = [0, 0, 0, 0];
+      currentPoses = PoseEngine.samplePoses(ALL_16_POSES, 4);
+      hold.reset({ blockedId: hold.blockedId });
       locked = false;
       renderQuestion();
     }, 1300);
@@ -2746,7 +2943,8 @@ function mountPoseCameraQuiz(root, game) {
         idx = 0;
         score = 0;
         scoreEl.textContent = '0';
-        zoneHold = [0, 0, 0, 0];
+        currentPoses = PoseEngine.samplePoses(ALL_16_POSES, 4);
+        hold.reset();
         renderQuestion();
       });
       return;
@@ -2754,16 +2952,18 @@ function mountPoseCameraQuiz(root, game) {
     const item = questions[idx];
     progEl.textContent = `Câu ${idx + 1} / ${questions.length}`;
     qEl.textContent = item.q;
-    fbEl.textContent = 'Tạo dáng vào vùng A/B/C/D trên camera hoặc bấm chọn đáp án!';
     zonesEl.innerHTML = item.options
       .map(
         (opt, i) => `
-      <button type="button" class="edg-vdt-zone-btn" data-vdt-opt="${i}">
+      <button type="button" class="edg-vdt-zone-btn" data-vdt-opt="${i}" data-pose-id="${currentPoses[i].id}">
         <div class="edg-vdt-zone-head">
-          <strong>${zoneLabels[i].key}. ${opt}</strong>
-          <small>${zoneLabels[i].hint}</small>
+          ${makePoseSvg(currentPoses[i])}
+          <div style="flex:1">
+            <strong>${String.fromCharCode(65 + i)}. ${opt}</strong>
+            <div style="font-size:11.5px;color:#64748b">Tạo dáng giống hình mẫu &amp; giữ 1s</div>
+          </div>
         </div>
-        <div class="edg-vdt-zone-meter"><div class="edg-vdt-zone-fill" id="edg-vdt-fill-${i}" style="width:0%;background:${zoneLabels[i].color}"></div></div>
+        <div class="edg-vdt-zone-meter"><div class="edg-vdt-zone-fill" id="edg-vdt-fill-${i}" style="width:0%;background:#ff7a00"></div></div>
       </button>
     `
       )
@@ -2773,105 +2973,108 @@ function mountPoseCameraQuiz(root, game) {
     });
   }
 
-  function drawOverlay() {
-    const w = canvas.width;
-    const h = canvas.height;
-    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(w / 2, 0);
-    ctx.lineTo(w / 2, h);
-    ctx.moveTo(0, h / 2);
-    ctx.lineTo(w, h / 2);
-    ctx.stroke();
-
-    const coords = [
-      [14, 28],
-      [w / 2 + 14, 28],
-      [14, h / 2 + 28],
-      [w / 2 + 14, h / 2 + 28],
-    ];
-    coords.forEach(([x, y], i) => {
-      ctx.fillStyle = zoneLabels[i].color;
-      ctx.fillRect(x - 6, y - 20, 32, 26);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 16px sans-serif';
-      ctx.fillText(zoneLabels[i].key, x + 3, y - 1);
-    });
+  function drawSkeleton(rawLm) {
+    if (!rawLm) return;
+    const w = canvas.width, h = canvas.height;
+    const pt = (idx) => [(1 - rawLm[idx].x) * w, rawLm[idx].y * h];
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 4;
+    for (const [a, b] of PoseEngine.connections) {
+      const pa = pt(PoseEngine.indices[a]), pb = pt(PoseEngine.indices[b]);
+      ctx.beginPath();
+      ctx.moveTo(pa[0], pa[1]);
+      ctx.lineTo(pb[0], pb[1]);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#ff7a00';
+    for (const index of Object.values(PoseEngine.indices)) {
+      const p = pt(index);
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
-  function processFrame() {
+  let lastVideoTime = -1;
+  function loop() {
     if (video.readyState >= 2) {
-      // Mirrored draw on visible canvas
       ctx.save();
       ctx.translate(canvas.width, 0);
       ctx.scale(-1, 1);
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       ctx.restore();
-      drawOverlay();
 
-      if (!locked && idx < questions.length) {
-        offCtx.save();
-        offCtx.translate(offCanvas.width, 0);
-        offCtx.scale(-1, 1);
-        offCtx.drawImage(video, 0, 0, offCanvas.width, offCanvas.height);
-        offCtx.restore();
+      if (landmarker && video.currentTime !== lastVideoTime) {
+        lastVideoTime = video.currentTime;
+        const now = performance.now();
+        const res = landmarker.detectForVideo(video, now);
+        const sample = PoseEngine.analyze(res?.landmarks, currentPoses, canvas.width / canvas.height);
+        if (sample.raw) drawSkeleton(sample.raw);
 
-        const curr = offCtx.getImageData(0, 0, offCanvas.width, offCanvas.height).data;
-        if (prevPixels) {
-          const motion = [0, 0, 0, 0];
-          const hw = offCanvas.width / 2;
-          const hh = offCanvas.height / 2;
-          for (let y = 0; y < offCanvas.height; y += 2) {
-            for (let x = 0; x < offCanvas.width; x += 2) {
-              const p = (y * offCanvas.width + x) * 4;
-              const diff =
-                Math.abs(curr[p] - prevPixels[p]) +
-                Math.abs(curr[p + 1] - prevPixels[p + 1]) +
-                Math.abs(curr[p + 2] - prevPixels[p + 2]);
-              if (diff > 75) {
-                const qIdx = (y >= hh ? 2 : 0) + (x >= hw ? 1 : 0);
-                motion[qIdx] += 1;
-              }
-            }
+        if (!locked && idx < questions.length) {
+          const state = hold.update(sample, now);
+          if (!sample.valid) {
+            fbEl.textContent = sample.reason;
+          } else if (state.needsRelease) {
+            fbEl.textContent = '⬇️ Hạ tay xuống tư thế nghỉ để trả lời câu tiếp theo!';
+          } else if (sample.id) {
+            const matchIdx = currentPoses.findIndex((p) => p.id === sample.id);
+            fbEl.textContent = `🎯 Đang giữ dáng ${String.fromCharCode(65 + matchIdx)} (${Math.round(state.progress * 100)}%)...`;
+          } else {
+            fbEl.textContent = 'Tạo dáng giống 1 trong 4 hình mẫu A/B/C/D!';
           }
-          const maxIdx = motion.indexOf(Math.max(...motion));
-          for (let i = 0; i < 4; i++) {
-            if (i === maxIdx && motion[i] > 28) {
-              zoneHold[i] = Math.min(100, zoneHold[i] + 5.5);
-            } else {
-              zoneHold[i] = Math.max(0, zoneHold[i] - 3);
-            }
+          currentPoses.forEach((p, i) => {
             const fill = root.querySelector(`#edg-vdt-fill-${i}`);
-            if (fill) fill.style.width = `${zoneHold[i]}%`;
-          }
-          if (zoneHold[maxIdx] >= 100) {
-            submitAnswer(maxIdx);
+            if (fill) fill.style.width = `${sample.id === p.id ? Math.round(state.progress * 100) : 0}%`;
+          });
+          if (state.commit) {
+            const winIdx = currentPoses.findIndex((p) => p.id === state.commit);
+            if (winIdx !== -1) submitAnswer(winIdx);
           }
         }
-        prevPixels = new Uint8ClampedArray(curr);
       }
     }
-    rafId = requestAnimationFrame(processFrame);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  async function initPoseLandmarker() {
+    try {
+      statusEl.textContent = '⏳ Đang nạp MediaPipe Pose...';
+      const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+      const fileset = await vision.FilesetResolver.forVisionTasks(
+        'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+      );
+      landmarker = await vision.PoseLandmarker.createFromOptions(fileset, {
+        baseOptions: {
+          modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',
+          delegate: 'GPU',
+        },
+        runningMode: 'VIDEO',
+        numPoses: 2,
+      });
+      statusEl.textContent = '🟢 MediaPipe Pose sẵn sàng (nhận diện 6 khớp thân trên)';
+    } catch (_) {
+      statusEl.textContent = '⚠️ Offline không có model MediaPipe (dùng nút bấm A/B/C/D).';
+    }
   }
 
   async function startCamera() {
     if (!navigator.mediaDevices?.getUserMedia) {
-      statusEl.textContent = '⚠️ Trình duyệt không hỗ trợ Camera (dùng nút bấm).';
+      statusEl.textContent = '⚠️ Trình duyệt cần HTTPS hoặc localhost để mở Camera.';
       return;
     }
     try {
       stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 360 } },
+        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
         audio: false,
       });
       video.srcObject = stream;
       await video.play();
-      statusEl.textContent = '🟢 Camera đang hoạt động (tạo dáng vào 4 góc)';
       startCamBtn.style.display = 'none';
-      rafId = requestAnimationFrame(processFrame);
-    } catch (err) {
-      statusEl.textContent = '⚠️ Không mở được Camera (kiểm tra quyền Camera).';
+      rafId = requestAnimationFrame(loop);
+      await initPoseLandmarker();
+    } catch (_) {
+      statusEl.textContent = '⚠️ Không mở được Camera (kiểm tra quyền Camera hoặc dùng nút bấm).';
     }
   }
 
@@ -2882,6 +3085,7 @@ function mountPoseCameraQuiz(root, game) {
   return () => {
     if (rafId) cancelAnimationFrame(rafId);
     if (stream) stream.getTracks().forEach((t) => t.stop());
+    try { landmarker?.close?.(); } catch (_) {}
   };
 }
 
