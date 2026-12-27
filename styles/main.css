@@ -1001,3 +1001,84 @@ h1, h2, h3, h4 {
     grid-template-columns: 1fr;
   }
 }
+
+/* G22 Camera Pose Quiz */
+.edg-vdt-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.edg-vdt-cam-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+#edg-vdt-canvas {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 12px;
+  background: #0f172a;
+  border: 2px solid var(--clp-line);
+}
+
+.edg-vdt-zones {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.edg-vdt-zone-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--clp-line);
+  background: #fff;
+  cursor: pointer;
+  display: grid;
+  gap: 6px;
+}
+
+.edg-vdt-zone-btn.is-correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+}
+
+.edg-vdt-zone-btn.is-wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+}
+
+.edg-vdt-zone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.edg-vdt-zone-head small {
+  color: var(--clp-muted);
+  font-size: 11.5px;
+}
+
+.edg-vdt-zone-meter {
+  height: 6px;
+  background: var(--clp-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.edg-vdt-zone-fill {
+  height: 100%;
+  transition: width 0.08s linear;
+}
+
+@media (max-width: 760px) {
+  .edg-vdt-layout {
+    grid-template-columns: 1fr;
+  }
+}

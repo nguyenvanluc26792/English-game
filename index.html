@@ -1010,6 +1010,87 @@ h1, h2, h3, h4 {
   }
 }
 
+/* G22 Camera Pose Quiz */
+.edg-vdt-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.edg-vdt-cam-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+#edg-vdt-canvas {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 12px;
+  background: #0f172a;
+  border: 2px solid var(--clp-line);
+}
+
+.edg-vdt-zones {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.edg-vdt-zone-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--clp-line);
+  background: #fff;
+  cursor: pointer;
+  display: grid;
+  gap: 6px;
+}
+
+.edg-vdt-zone-btn.is-correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+}
+
+.edg-vdt-zone-btn.is-wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+}
+
+.edg-vdt-zone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.edg-vdt-zone-head small {
+  color: var(--clp-muted);
+  font-size: 11.5px;
+}
+
+.edg-vdt-zone-meter {
+  height: 6px;
+  background: var(--clp-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.edg-vdt-zone-fill {
+  height: 100%;
+  transition: width 0.08s linear;
+}
+
+@media (max-width: 760px) {
+  .edg-vdt-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -2566,8 +2647,247 @@ function mountActionGame(root, game) {
   });
 }
 
+// 7. Camera Pose Quiz Engine (G22 - Vũ Điệu Tri Thức)
+function mountPoseCameraQuiz(root, game) {
+  const questions = game.questions || [
+    { q: 'Thủ đô của Việt Nam là gì?', options: ['Hà Nội', 'TP.HCM', 'Đà Nẵng', 'Huế'], answer: 0 },
+    { q: '12 × 8 bằng bao nhiêu?', options: ['84', '96', '108', '88'], answer: 1 },
+    { q: 'Hành tinh nào gần Mặt Trời nhất?', options: ['Sao Kim', 'Trái Đất', 'Sao Thủy', 'Sao Hỏa'], answer: 2 },
+    { q: 'Từ nào viết đúng chính tả?', options: ['Dành giật', 'Giành dật', 'Rành giật', 'Dành dật'], answer: 0 },
+  ];
+
+  const zoneLabels = [
+    { key: 'A', hint: '🙋‍♂️ Giơ tay TRÁI lên', color: '#ef4444' },
+    { key: 'B', hint: '🙋‍♀️ Giơ tay PHẢI lên', color: '#2563eb' },
+    { key: 'C', hint: '↙️ Vẫy bên TRÁI dưới', color: '#16a34a' },
+    { key: 'D', hint: '↘️ Vẫy bên PHẢI dưới', color: '#f59e0b' },
+  ];
+
+  let idx = 0;
+  let score = 0;
+  let locked = false;
+  let stream = null;
+  let rafId = null;
+  let prevPixels = null;
+  let zoneHold = [0, 0, 0, 0];
+
+  root.innerHTML = `
+    <div class="edg-play-stage">
+      <div class="edg-quiz-meta">
+        <span id="edg-vdt-progress">Câu 1 / ${questions.length}</span>
+        <span id="edg-vdt-status">📷 Đang chờ bật camera...</span>
+        <span>Điểm: <strong id="edg-vdt-score">0</strong></span>
+      </div>
+      <div class="edg-vdt-layout">
+        <div class="edg-vdt-cam-box">
+          <video id="edg-vdt-video" autoplay playsinline muted style="display:none"></video>
+          <canvas id="edg-vdt-canvas" width="480" height="300"></canvas>
+          <div class="edg-play-controls">
+            <button type="button" class="edg-clp-btn edg-clp-btn--primary" id="edg-vdt-start-cam">📷 Bật Camera</button>
+          </div>
+        </div>
+        <div class="edg-vdt-quiz-box">
+          <h3 class="edg-quiz-q" id="edg-vdt-q"></h3>
+          <div class="edg-vdt-zones" id="edg-vdt-zones"></div>
+          <div class="edg-play-result" id="edg-vdt-fb">Bật camera và tạo dáng vào 1 trong 4 góc A/B/C/D (hoặc bấm trực tiếp).</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const video = root.querySelector('#edg-vdt-video');
+  const canvas = root.querySelector('#edg-vdt-canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const statusEl = root.querySelector('#edg-vdt-status');
+  const progEl = root.querySelector('#edg-vdt-progress');
+  const scoreEl = root.querySelector('#edg-vdt-score');
+  const qEl = root.querySelector('#edg-vdt-q');
+  const zonesEl = root.querySelector('#edg-vdt-zones');
+  const fbEl = root.querySelector('#edg-vdt-fb');
+  const startCamBtn = root.querySelector('#edg-vdt-start-cam');
+
+  const offCanvas = document.createElement('canvas');
+  offCanvas.width = 160;
+  offCanvas.height = 100;
+  const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+
+  function submitAnswer(chosen) {
+    if (locked || idx >= questions.length) return;
+    locked = true;
+    const item = questions[idx];
+    const btns = zonesEl.querySelectorAll('.edg-vdt-zone-btn');
+    btns.forEach((b) => (b.disabled = true));
+    if (chosen === item.answer) {
+      btns[chosen]?.classList.add('is-correct');
+      score += 1;
+      scoreEl.textContent = String(score);
+      fbEl.textContent = `✅ Chính xác! Chọn ${zoneLabels[chosen].key}.`;
+      playSuccess();
+    } else {
+      btns[chosen]?.classList.add('is-wrong');
+      btns[item.answer]?.classList.add('is-correct');
+      fbEl.textContent = `❌ Chưa đúng! Đáp án đúng là ${zoneLabels[item.answer].key}.`;
+      playFail();
+    }
+    setTimeout(() => {
+      idx += 1;
+      zoneHold = [0, 0, 0, 0];
+      locked = false;
+      renderQuestion();
+    }, 1300);
+  }
+
+  function renderQuestion() {
+    if (idx >= questions.length) {
+      qEl.textContent = `🎉 Hoàn thành! Điểm: ${score} / ${questions.length}`;
+      zonesEl.innerHTML = `<button type="button" class="edg-clp-btn edg-clp-btn--primary" id="edg-vdt-replay">↺ Chơi lại</button>`;
+      fbEl.textContent = 'Bạn có thể bấm Chơi lại để tiếp tục.';
+      zonesEl.querySelector('#edg-vdt-replay').addEventListener('click', () => {
+        idx = 0;
+        score = 0;
+        scoreEl.textContent = '0';
+        zoneHold = [0, 0, 0, 0];
+        renderQuestion();
+      });
+      return;
+    }
+    const item = questions[idx];
+    progEl.textContent = `Câu ${idx + 1} / ${questions.length}`;
+    qEl.textContent = item.q;
+    fbEl.textContent = 'Tạo dáng vào vùng A/B/C/D trên camera hoặc bấm chọn đáp án!';
+    zonesEl.innerHTML = item.options
+      .map(
+        (opt, i) => `
+      <button type="button" class="edg-vdt-zone-btn" data-vdt-opt="${i}">
+        <div class="edg-vdt-zone-head">
+          <strong>${zoneLabels[i].key}. ${opt}</strong>
+          <small>${zoneLabels[i].hint}</small>
+        </div>
+        <div class="edg-vdt-zone-meter"><div class="edg-vdt-zone-fill" id="edg-vdt-fill-${i}" style="width:0%;background:${zoneLabels[i].color}"></div></div>
+      </button>
+    `
+      )
+      .join('');
+    zonesEl.querySelectorAll('[data-vdt-opt]').forEach((b) => {
+      b.addEventListener('click', () => submitAnswer(Number(b.dataset.vdtOpt)));
+    });
+  }
+
+  function drawOverlay() {
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(w / 2, 0);
+    ctx.lineTo(w / 2, h);
+    ctx.moveTo(0, h / 2);
+    ctx.lineTo(w, h / 2);
+    ctx.stroke();
+
+    const coords = [
+      [14, 28],
+      [w / 2 + 14, 28],
+      [14, h / 2 + 28],
+      [w / 2 + 14, h / 2 + 28],
+    ];
+    coords.forEach(([x, y], i) => {
+      ctx.fillStyle = zoneLabels[i].color;
+      ctx.fillRect(x - 6, y - 20, 32, 26);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText(zoneLabels[i].key, x + 3, y - 1);
+    });
+  }
+
+  function processFrame() {
+    if (video.readyState >= 2) {
+      // Mirrored draw on visible canvas
+      ctx.save();
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      drawOverlay();
+
+      if (!locked && idx < questions.length) {
+        offCtx.save();
+        offCtx.translate(offCanvas.width, 0);
+        offCtx.scale(-1, 1);
+        offCtx.drawImage(video, 0, 0, offCanvas.width, offCanvas.height);
+        offCtx.restore();
+
+        const curr = offCtx.getImageData(0, 0, offCanvas.width, offCanvas.height).data;
+        if (prevPixels) {
+          const motion = [0, 0, 0, 0];
+          const hw = offCanvas.width / 2;
+          const hh = offCanvas.height / 2;
+          for (let y = 0; y < offCanvas.height; y += 2) {
+            for (let x = 0; x < offCanvas.width; x += 2) {
+              const p = (y * offCanvas.width + x) * 4;
+              const diff =
+                Math.abs(curr[p] - prevPixels[p]) +
+                Math.abs(curr[p + 1] - prevPixels[p + 1]) +
+                Math.abs(curr[p + 2] - prevPixels[p + 2]);
+              if (diff > 75) {
+                const qIdx = (y >= hh ? 2 : 0) + (x >= hw ? 1 : 0);
+                motion[qIdx] += 1;
+              }
+            }
+          }
+          const maxIdx = motion.indexOf(Math.max(...motion));
+          for (let i = 0; i < 4; i++) {
+            if (i === maxIdx && motion[i] > 28) {
+              zoneHold[i] = Math.min(100, zoneHold[i] + 5.5);
+            } else {
+              zoneHold[i] = Math.max(0, zoneHold[i] - 3);
+            }
+            const fill = root.querySelector(`#edg-vdt-fill-${i}`);
+            if (fill) fill.style.width = `${zoneHold[i]}%`;
+          }
+          if (zoneHold[maxIdx] >= 100) {
+            submitAnswer(maxIdx);
+          }
+        }
+        prevPixels = new Uint8ClampedArray(curr);
+      }
+    }
+    rafId = requestAnimationFrame(processFrame);
+  }
+
+  async function startCamera() {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      statusEl.textContent = '⚠️ Trình duyệt không hỗ trợ Camera (dùng nút bấm).';
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 360 } },
+        audio: false,
+      });
+      video.srcObject = stream;
+      await video.play();
+      statusEl.textContent = '🟢 Camera đang hoạt động (tạo dáng vào 4 góc)';
+      startCamBtn.style.display = 'none';
+      rafId = requestAnimationFrame(processFrame);
+    } catch (err) {
+      statusEl.textContent = '⚠️ Không mở được Camera (kiểm tra quyền Camera).';
+    }
+  }
+
+  startCamBtn.addEventListener('click', startCamera);
+  renderQuestion();
+  startCamera();
+
+  return () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    if (stream) stream.getTracks().forEach((t) => t.stop());
+  };
+}
+
 function launchOfflineGame(root, game) {
   if (game.sku === 'G26') return mountTimer(root, game);
+  if (game.sku === 'G22') return mountPoseCameraQuiz(root, game);
   if (['G1', 'G3', 'G7', 'G17'].includes(game.sku)) return mountWheel(root, game);
   if (['G4', 'G6', 'G15', 'G27'].includes(game.sku)) return mountRace(root, game);
   if (['G11', 'G12', 'G16', 'G18', 'G21'].includes(game.sku)) return mountInteractiveCards(root, game);
